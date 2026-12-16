@@ -46,8 +46,6 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 .receipts button{display:grid;justify-items:center;gap:14px;cursor:zoom-in;font-size:clamp(12px,1.3vw,15px);font-weight:650}
 .receipts img{width:100%;height:auto;border-radius:10% / 5%;box-shadow:0 12px 30px #0004;transition:transform .2s}
 .receipts button:hover img{transform:translateY(-3px)}
-.receipts button.illustration{grid-column:1/-1;display:flex;align-items:center;justify-self:center;gap:9px;color:var(--muted);font-size:13px}
-.illustration img{width:36px;border-radius:6px}
 .links{align-items:flex-start;flex-direction:column}
 @media(max-width:740px){
  header.wrap{height:auto;flex-wrap:wrap;padding:16px 0 12px;position:relative}
@@ -87,7 +85,6 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <div class="receipts" role="group" aria-label="Ukážky aplikácie Moje bločky">
 <button aria-label="Zväčšiť prehľad výdavkov"><img src="blocky-prehlad.webp" width="319" height="698" alt="Prehľad výdavkov v aplikácii Moje bločky">Prehľad výdavkov</button>
 <button aria-label="Zväčšiť skenovanie bločka"><img src="blocky-sken.webp" width="334" height="702" alt="Skenovanie bločka a údaje o doklade">Skenovanie bločka</button>
-<button class="illustration"><img src="blocky.jpg" alt="Ilustrácia skenovania nákupu v aplikácii Moje bločky">Ako vyzerá skenovanie <span aria-hidden="true">↗</span></button>
 </div></section>
 <section class="features" aria-label="Funkcie aplikácie Moje bločky">
 <div class="feature"><b><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M3 12h18M8 8h8m-8 8h5"/></svg></b><div><h3>Bločky z rôznych obchodov</h3><p>Odfoť nákup alebo vyber fotku z galérie. Pred uložením môžeš opraviť ceny aj množstvá.</p></div></div>
