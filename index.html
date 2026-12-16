@@ -42,7 +42,12 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 #moje-blocky{padding-block:72px}
 #moje-blocky h2{font-size:clamp(50px,6.1vw,80px);letter-spacing:-.06em;line-height:1.13;margin:20px 0}
 #moje-blocky h2 span,nav a.active{color:var(--green)}
-.receipt-art{width:93%;justify-self:end;border-radius:32px;display:block;box-shadow:0 12px 64px #26cc9614}
+.receipts{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 4%;max-width:510px;justify-self:end;background:radial-gradient(ellipse,var(--glow),transparent 72%)}
+.receipts button{display:grid;justify-items:center;gap:14px;cursor:zoom-in;font-size:clamp(12px,1.3vw,15px);font-weight:650}
+.receipts img{width:100%;height:auto;border-radius:10% / 5%;box-shadow:0 12px 30px #0004;transition:transform .2s}
+.receipts button:hover img{transform:translateY(-3px)}
+.receipts button.illustration{grid-column:1/-1;display:flex;align-items:center;justify-self:center;gap:9px;color:var(--muted);font-size:13px}
+.illustration img{width:36px;border-radius:6px}
 .links{align-items:flex-start;flex-direction:column}
 @media(max-width:740px){
  header.wrap{height:auto;flex-wrap:wrap;padding:16px 0 12px;position:relative}
@@ -50,7 +55,7 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
  nav a:first-child{display:block}nav button.circle{position:absolute;right:0;top:13px}
  #moje-blocky{padding-block:42px}
  #moje-blocky h2{font-size:clamp(38px,11vw,65px);margin:16px 0}
- .receipt-art{width:100%;max-width:440px;border-radius:22px}
+ .receipts{max-width:440px;gap:18px 4%}.receipts button{gap:9px}
  .links{gap:6px}
 }
 </style></head>
@@ -79,7 +84,11 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <div class="actions"><a class="download" aria-label="Stiahnuť APK Moje bločky" href="https://github.com/robusssss/moje-blocky/releases/latest/download/moje-blocky.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK</a>
 <a class="guide" href="#navod">Ako nainštalovať <svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
 <div class="meta">Android 7.0+ <i></i><span id="bver">Verzia 1.0</span><i></i><span id="bsize">80,51 MB</span><span id="bcount"></span></div></div>
-<img class="receipt-art" width="1200" style="height:auto" src="blocky.jpg" alt="Ilustrácia skenovania nákupu v aplikácii Moje bločky"></section>
+<div class="receipts" role="group" aria-label="Ukážky aplikácie Moje bločky">
+<button aria-label="Zväčšiť prehľad výdavkov"><img src="blocky-prehlad.webp" width="319" height="698" alt="Prehľad výdavkov v aplikácii Moje bločky">Prehľad výdavkov</button>
+<button aria-label="Zväčšiť skenovanie bločka"><img src="blocky-sken.webp" width="334" height="702" alt="Skenovanie bločka a údaje o doklade">Skenovanie bločka</button>
+<button class="illustration"><img src="blocky.jpg" alt="Ilustrácia skenovania nákupu v aplikácii Moje bločky">Ako vyzerá skenovanie <span aria-hidden="true">↗</span></button>
+</div></section>
 <section class="features" aria-label="Funkcie aplikácie Moje bločky">
 <div class="feature"><b><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M3 12h18M8 8h8m-8 8h5"/></svg></b><div><h3>Bločky z rôznych obchodov</h3><p>Odfoť nákup alebo vyber fotku z galérie. Pred uložením môžeš opraviť ceny aj množstvá.</p></div></div>
 <div class="feature"><b><svg viewBox="0 0 24 24"><path d="M3 4v17h18M6 15l5-6 4 3 6-8"/></svg></b><div><h3>História cien</h3><p>Porovnaj ceny rovnakého výrobku podľa nákupov, ktoré máš uložené v telefóne.</p></div></div>
@@ -95,7 +104,13 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <script>
 const el=id=>document.getElementById(id),phones=[...document.querySelectorAll('.phone')],zoom=el('zoom');let selected=0;
 function show(i){selected=(i+3)%3;phones.forEach((p,j)=>{p.className='phone '+['center','right','left'][(j-selected+3)%3];document.querySelectorAll('.dots i')[j].classList.toggle('active',selected===j)});el('caption').textContent=phones[selected].firstChild.alt}
-phones.forEach((p,i)=>p.onclick=()=>{if(i!==selected)return show(i);zoom.querySelector('img').src=p.firstChild.src;zoom.showModal()});
+phones.forEach((p,i)=>p.onclick=()=>{if(i!==selected)return show(i);zoom.querySelector('img').alt=p.firstChild.alt;zoom.querySelector('img').src=p.firstChild.src;zoom.showModal()});
+document.querySelectorAll('.receipts button').forEach(button=>button.onclick=()=>{
+ const img=button.querySelector('img');
+ zoom.querySelector('img').src=img.src;
+ zoom.querySelector('img').alt=img.alt;
+ zoom.showModal();
+});
 zoom.onclick=()=>zoom.close();el('next').onclick=()=>show(selected+1);el('prev').onclick=()=>show(selected-1);
 let x;const g=document.querySelector('.phones');g.ontouchstart=e=>x=e.touches[0].clientX;g.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)show(selected-Math.sign(dx))};
 try{document.documentElement.classList.toggle('light',localStorage.rmTheme==='light')}catch{}
