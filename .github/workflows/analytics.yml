@@ -1,0 +1,39 @@
+name: Štatistiky RM Apps
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: write
+concurrency: rm-stats
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Overiť nastavenia
+        id: config
+        env:
+          ACCOUNT: ${{ secrets.CF_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          PASSWORD: ${{ secrets.STATS_PASSWORD }}
+        run: |
+          if [[ -z "$TOKEN" || -z "$ACCOUNT" || -z "$PASSWORD" ]]; then
+            echo "Chýba CF_ACCOUNT_ID, CF_ANALYTICS_TOKEN alebo STATS_PASSWORD."
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+      - name: Načítať a zašifrovať prehľad
+        if: steps.config.outputs.ready == 'true'
+        env:
+          ACCOUNT: ${{ secrets.CF_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          PASSWORD: ${{ secrets.STATS_PASSWORD }}
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/analytics.mjs

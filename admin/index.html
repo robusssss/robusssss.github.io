@@ -1,0 +1,24 @@
+<!doctype html><html lang="sk"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://raw.githubusercontent.com https://api.github.com; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Štatistiky · RM Apps</title>
+<style>
+@font-face{font-family:Jakarta;src:url(../font.ttf)}*{box-sizing:border-box}body{margin:auto;padding:0 5% 60px;max-width:1060px;background:#080f19;color:#f4f8ff;font:15px/1.55 Jakarta,sans-serif;--mint:#57edac}
+header,.logo,.app,.row,form{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{padding:24px 0;border-bottom:1px solid #223041}a{color:#abc0d2;text-decoration:none}a:hover{color:var(--mint)}svg{width:32px;fill:var(--mint)}.logo{font-size:22px;font-weight:800;color:white}
+h1{font-size:clamp(29px,5vw,42px);letter-spacing:-.04em;margin:36px 0 20px}h2{font-size:20px;margin:0 0 12px}p,small,span{color:#a7bacd}p{margin:8px 0 18px}small{display:block;font-size:13px;margin:10px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}article,section{background:#101b29;border:1px solid #243547;border-radius:20px;padding:clamp(16px,3vw,26px)}img{width:50px;height:50px;border-radius:14px;object-fit:cover}.app strong{margin-left:auto}strong{font-size:26px;color:var(--mint)}span{display:block;font-size:13px}
+input,button{padding:13px 18px;border-radius:12px;border:1px solid #35485a;background:#080f19;color:white;font:inherit;min-width:0}input{flex:1}button{background:var(--mint);color:#08241b;font-weight:bold;cursor:pointer;border:none}button:disabled{opacity:.55}
+#bars{height:170px;display:flex;gap:3%;align-items:end;margin:20px 0 30px}#bars div{flex:1;text-align:center;font-size:13px}i{display:block;background:linear-gradient(#59efaf,#168d75);border-radius:7px 7px 2px 2px;margin:6px auto;width:80%;max-width:60px}.row{padding:7px 0}.row span{overflow-wrap:anywhere}#notice{color:#ffcb86;margin-bottom:0}#details .grid{margin:18px 0}
+@media(max-width:720px){.grid{grid-template-columns:1fr}form{align-items:stretch;flex-direction:column}.app strong{font-size:23px}header{font-size:13px}#details .grid{grid-template-columns:1fr 1fr}}
+</style>
+<header><a class="logo" href="/"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="14" height="14" rx="4"/><rect x="19" y="1" width="14" height="14" rx="7"/><rect x="1" y="19" width="14" height="14" rx="4"/><rect x="19" y="19" width="14" height="14" rx="4"/></svg>RM Apps</a><a href="/">← Späť na web</a></header>
+<main><h1>Štatistiky RM Apps</h1>
+<h2>Stiahnutia aplikácií</h2>
+<div class="grid">
+<article class="app"><img src="../icon.png" alt=""><b>Kuriér Denník<span id="kv"></span></b><strong id="k">…</strong></article>
+<article class="app"><img src="../blocky-icon.jpg" alt=""><b>Moje bločky<span id="bv"></span></b><strong id="b">…</strong></article></div>
+<small>GitHub počíta stiahnutia aktuálneho súboru APK vrátane opakovaných stiahnutí. Pri výmene súboru sa počítadlo môže vynulovať.</small>
+<section><div class="row"><h2>Návštevnosť webu</h2><button hidden id="lock">Zamknúť</button></div>
+<div id="gate"><p>Súkromný prehľad návštev, krajín a príchodov z Facebooku.</p>
+<form id="login"><input type="password" id="pass" autocomplete="off" placeholder="Heslo k štatistikám" aria-label="Heslo k štatistikám" required><button id="submit" disabled>Odomknúť</button></form>
+<p role="status" id="notice">Načítavam prehľad…</p></div><div hidden id="details"></div></section></main>
+<script src="dash.js"></script></html>
