@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="sk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RM Apps • Kuriér Denník pre Android</title>
-<meta name="description" content="Objav Kuriér Denník. Eviduj pracovné zmeny, tržby, kilometre a tankovanie. Bezplatná aplikácia pre Android.">
+<title>RM Apps • Kuriér Denník a Moje bločky pre Android</title>
+<meta name="description" content="Bezplatné aplikácie pre Android. Sleduj zárobky a tankovanie v Kuriér Denníku alebo skenuj nákupy a porovnávaj ceny v aplikácii Moje bločky.">
 <link rel="icon" href="icon.png">
 <style>
 @font-face{font-family:Jakarta;src:url(font.ttf);font-weight:200 800;font-display:swap}
@@ -38,9 +38,24 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 @media(max-width:980px){.hero{grid-template-columns:50% 50%}.phones{height:38vw}.actions{gap:14px}.feature{flex-direction:column}.help{grid-template-columns:35% 65%}h2{font-size:28px}}
 @media(max-width:740px){header{height:68px}.logo{font-size:20px}.logo svg{width:29px}nav{gap:15px;font-size:13px}nav a:first-child{display:none}.circle{width:36px;height:36px}.hero{display:flex;flex-direction:column;padding:36px 0;gap:30px;text-align:center}.app,.actions,.meta{justify-content:center}.app img{width:48px;border-radius:13px}.app{font-size:13px;gap:10px}h1{font-size:clamp(39px,11.3vw,65px);margin:16px 0}.intro{font-size:16px}.actions{margin-top:23px}.guide{display:none}.gallery{width:100%}.phones{height:min(84vw,410px)}.map{inset:0 -4%}.features,.help{grid-template-columns:1fr;gap:26px}.feature{flex-direction:row}.help{margin:42px 0}.meta{font-size:12px}.pager{margin-top:23px}.features{padding:28px 0}footer{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+#moje-blocky{padding-block:72px}
+#moje-blocky h2{font-size:clamp(50px,6.1vw,80px);letter-spacing:-.06em;line-height:1.13;margin:20px 0}
+#moje-blocky h2 span,nav a.active{color:var(--green)}
+.receipt-art{width:93%;justify-self:end;border-radius:32px;display:block;box-shadow:0 12px 64px #26cc9614}
+.links{align-items:flex-start;flex-direction:column}
+@media(max-width:740px){
+ header.wrap{height:auto;flex-wrap:wrap;padding:16px 0 12px;position:relative}
+ nav{width:100%;margin-top:15px;justify-content:space-between;font-size:clamp(11px,3.35vw,15px);gap:4px}
+ nav a:first-child{display:block}nav button.circle{position:absolute;right:0;top:13px}
+ #moje-blocky{padding-block:42px}
+ #moje-blocky h2{font-size:clamp(38px,11vw,65px);margin:16px 0}
+ .receipt-art{width:100%;max-width:440px;border-radius:22px}
+ .links{gap:6px}
+}
 </style></head>
 <body><header class="wrap"><a class="logo" href="#kurier"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="14" height="14" rx="4"/><rect x="19" y="1" width="14" height="14" rx="7"/><rect x="1" y="19" width="14" height="14" rx="4"/><rect x="19" y="19" width="14" height="14" rx="4"/></svg>RM Apps</a>
-<nav><a href="#funkcie">Funkcie</a><a href="#navod">Inštalácia</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
+<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#navod">Inštalácia</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
 <main class="wrap"><section class="hero" id="kurier">
 <div><div class="app"><img src="icon.png" alt=""><div>Pre Android<i></i><span>Zadarmo</span></div></div>
 <h1>Kuriér <span>Denník</span></h1>
@@ -57,12 +72,25 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <div class="feature"><b><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-5m6 5V6m6 10V9"/></svg></b><div><h3>Prehľad zárobkov</h3><p>Porovnaj zárobky a výdavky na palivo za deň, týždeň alebo mesiac.</p></div></div>
 <div class="feature"><b><svg viewBox="0 0 24 24"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 10h6m-6 4h4"/></svg></b><div><h3>Skenovanie bločkov</h3><p>Odfoť bloček z pumpy alebo ho vyber z galérie. Skontroluj údaje a ulož tankovanie.</p></div></div>
 </section>
-<section class="help" id="navod"><div><h2>Inštalácia a pomoc</h2><div class="links"><a href="https://github.com/robusssss/kurier/releases/tag/latest">Vydanie na GitHube ↗</a></div></div>
-<div><details open><summary>Ako nainštalujem Kuriéra?</summary><ol><li>Na telefóne s Androidom ťukni na <strong>Stiahnuť APK</strong>. Súbor kurier.apk sa stiahne z GitHubu.</li><li>Otvor ho v priečinku Stiahnuté. Ak Android vyžiada povolenie na inštaláciu, udeľ ho iba aplikácii, cez ktorú súbor otváraš, a iba ak zdroju dôveruješ.</li><li>Potvrď inštaláciu. Potom môžeš povolenie opäť vypnúť.</li></ol></details>
+<section class="hero" id="moje-blocky">
+<div><div class="app"><img src="blocky-icon.jpg" alt=""><div>Pre Android<i></i><span>Zadarmo</span></div></div>
+<h2>Moje <span>bločky</span></h2>
+<p class="intro">Odfoť bloček a skontroluj načítané položky. Pozri si, koľko míňaš na potraviny či drogériu a kde si naposledy kúpil rovnaký výrobok lacnejšie.</p>
+<div class="actions"><a class="download" aria-label="Stiahnuť APK Moje bločky" href="https://github.com/robusssss/moje-blocky/releases/latest/download/moje-blocky.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK</a>
+<a class="guide" href="#navod">Ako nainštalovať <svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+<div class="meta">Android 7.0+ <i></i><span id="bver">Verzia 1.0</span><i></i><span id="bsize">80,51 MB</span><span id="bcount"></span></div></div>
+<img class="receipt-art" width="1200" style="height:auto" src="blocky.jpg" alt="Ilustrácia skenovania nákupu v aplikácii Moje bločky"></section>
+<section class="features" aria-label="Funkcie aplikácie Moje bločky">
+<div class="feature"><b><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M3 12h18M8 8h8m-8 8h5"/></svg></b><div><h3>Bločky z rôznych obchodov</h3><p>Odfoť nákup alebo vyber fotku z galérie. Pred uložením môžeš opraviť ceny aj množstvá.</p></div></div>
+<div class="feature"><b><svg viewBox="0 0 24 24"><path d="M3 4v17h18M6 15l5-6 4 3 6-8"/></svg></b><div><h3>História cien</h3><p>Porovnaj ceny rovnakého výrobku podľa nákupov, ktoré máš uložené v telefóne.</p></div></div>
+<div class="feature"><b><svg viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8z"/></svg></b><div><h3>Mesačný rozpočet</h3><p>Nastav si limit výdavkov a sleduj, koľko ti do konca mesiaca ešte zostáva.</p></div></div>
+</section>
+<section class="help" id="navod"><div><h2>Inštalácia a pomoc</h2><div class="links"><a href="https://github.com/robusssss/kurier/releases/tag/latest">Kuriér Denník na GitHube ↗</a><a href="https://github.com/robusssss/moje-blocky/releases/latest">Moje bločky na GitHube ↗</a></div></div>
+<div><details open><summary>Ako nainštalujem aplikáciu?</summary><ol><li>Na telefóne s Androidom ťukni na <strong>Stiahnuť APK</strong>. Z GitHubu sa podľa výberu stiahne <strong>kurier.apk</strong> alebo <strong>moje-blocky.apk</strong>.</li><li>Otvor ho v priečinku Stiahnuté. Ak Android vyžiada povolenie na inštaláciu, udeľ ho iba aplikácii, cez ktorú súbor otváraš, a iba ak zdroju dôveruješ.</li><li>Potvrď inštaláciu. Potom môžeš povolenie opäť vypnúť.</li></ol></details>
 <details><summary>Prečo prehliadač upozorňuje na možný škodlivý súbor?</summary><p>Inštalačný súbor APK pochádza z GitHubu mimo Obchodu Play. Upozornenie sa môže zobraziť aj pri podpísanom súbore. Over si zdroj a názov súboru. Ak máš pochybnosti, inštaláciu zruš.</p></details>
-<details><summary>Ako získam aktualizácie?</summary><p>Pri otvorení s internetovým pripojením Kuriér skontroluje novú verziu na GitHube. Ak je dostupná, ponúkne ti stiahnutie. Inštaláciu potvrdíš v Androide.</p></details>
-<details><summary>Kde sú uložené moje údaje?</summary><p>Záznamy aj fotografie bločkov sa ukladajú v telefóne. Denník funguje aj bez internetu. Odinštalovaním môžeš o uložené údaje prísť.</p></details></div></section></main>
-<footer class="wrap"><span>© 2026 RM Apps</span><a href="https://github.com/robusssss/kurier">Zdrojový kód ↗</a></footer>
+<details><summary>Ako získam aktualizácie?</summary><p>Pri otvorení s internetovým pripojením aplikácia pri zapnutej kontrole aktualizácií vyhľadá novú verziu na GitHube. Ak je dostupná, ponúkne ti stiahnutie. Inštaláciu potvrdíš v Androide.</p></details>
+<details><summary>Kde sú uložené moje údaje?</summary><p>Záznamy aj fotografie bločkov sa ukladajú v telefóne. V aplikácii Moje bločky si môžeš vytvoriť lokálnu zálohu vo formáte ZIP. Odinštalovaním môžeš o uložené údaje prísť.</p></details></div></section></main>
+<footer class="wrap"><span>© 2026 RM Apps</span><a href="https://github.com/robusssss/kurier">Kuriér na GitHube ↗</a></footer>
 <dialog id="zoom"><button class="circle" aria-label="Zavrieť">×</button><img alt="Zväčšená ukážka"></dialog>
 <script>
 const el=id=>document.getElementById(id),phones=[...document.querySelectorAll('.phone')],zoom=el('zoom');let selected=0;
@@ -77,4 +105,12 @@ fetch('https://api.github.com/repos/robusssss/kurier/releases/tags/latest').then
  el('ver').textContent='Verzia '+r.name.replace(/^Kuriér Denník /,'');el('size').textContent=(apk.size/1e6).toFixed(2).replace('.',',')+' MB';
  el('count').textContent=' · Stiahnutia tejto verzie: '+apk.download_count;el('count').style.marginLeft='5px';
 }).catch(()=>{el('ver').textContent='Aktuálne vydanie';el('size').textContent='GitHub'});
+fetch('https://api.github.com/repos/robusssss/moje-blocky/releases/latest').then(r=>r.json()).then(r=>{
+ const apk=r.assets.find(a=>a.name==='moje-blocky.apk'&&a.state==='uploaded');
+ if(!apk)throw Error();
+ el('bver').textContent='Verzia '+r.tag_name.replace(/^v/i,'');
+ el('bsize').textContent=(apk.size/1e6).toFixed(2).replace('.',',')+' MB';
+ el('bcount').textContent=' · Stiahnutia tejto verzie: '+apk.download_count;
+ el('bcount').style.marginLeft='5px';
+}).catch(()=>{el('bver').textContent='Aktuálne vydanie';el('bsize').textContent='GitHub'});
 </script></body></html>
