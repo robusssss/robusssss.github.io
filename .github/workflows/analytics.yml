@@ -1,5 +1,10 @@
 name: Štatistiky RM Apps
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/analytics.yml'
+      - '.github/scripts/analytics.mjs'
   workflow_dispatch:
   schedule:
     - cron: '23 * * * *'
