@@ -1,0 +1,46 @@
+name: RM Media Studio Windows release
+on:
+  push:
+    branches: [rm-media-v1-assets]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reassemble and verify the downloads
+        shell: bash
+        run: |
+          set -eu
+          cat chunks/a* > RMMediaStudio-win-x64.zip
+          cat chunks/s* > FFmpeg-sources.zip
+          sha256sum -c checksums.txt
+          unzip -q RMMediaStudio-win-x64.zip -d portable
+          unzip -q FFmpeg-sources.zip -d sources
+          cd sources
+          sha256sum -c SHA256SUMS
+      - name: Open Windows app and test all output formats
+        shell: powershell
+        run: ./Verify.ps1
+  publish:
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified packages together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat chunks/a* > RMMediaStudio-win-x64.zip
+          cat chunks/s* > FFmpeg-sources.zip
+          sha256sum -c checksums.txt
+          gh release create media-v1.0 RMMediaStudio-win-x64.zip FFmpeg-sources.zip checksums.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "RM Media Studio 1.0 pre Windows x64" --notes-file README.md
