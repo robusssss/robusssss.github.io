@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="sk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RM Apps • Kuriér Denník a Moje bločky pre Android</title>
+<title>RM Apps • Kuriér Denník, Moje bločky a RM Media Studio</title>
 <meta property="og:title" content="RM Apps">
 <meta property="og:site_name" content="RM Apps">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robusssss.github.io/">
-<meta property="og:description" content="Praktické mobilné aplikácie pre Android zadarmo.">
-<meta name="description" content="Bezplatné aplikácie pre Android. Sleduj zárobky a tankovanie v Kuriér Denníku alebo skenuj nákupy a porovnávaj ceny v aplikácii Moje bločky.">
+<meta property="og:description" content="Bezplatné aplikácie pre Android a Windows.">
+<meta name="description" content="Premeň video, zvuk a obrázky v RM Media Studio pre Windows. Sleduj zárobky a tankovanie v Kuriér Denníku alebo skenuj nákupy a porovnávaj ceny v aplikácii Moje bločky.">
 <link rel="icon" href="icon.png">
 <style>
 @font-face{font-family:Jakarta;src:url(font.ttf);font-weight:200 800;font-display:swap}
@@ -61,9 +61,12 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
  .receipts{max-width:440px;gap:18px 4%}.receipts button{gap:9px}
  .links{gap:6px}
 }
-</style></head>
+#media-studio{padding-block:68px;gap:4%;grid-template-columns:46% 50%}#media-studio h2{font-size:clamp(38px,4.65vw,66px);letter-spacing:-.06em;line-height:1.13;margin:20px 0}#media-studio h2 span,.msSource{color:var(--green)}.msSource{display:inline-block;font-size:13px;margin-top:12px}.msSource:hover{text-decoration:underline}
+.msPreview{width:100%;text-align:center;min-width:0}.msPreview p{font-size:13px;color:var(--muted);margin:16px 0 0}.msShell{font-family:"Segoe UI",Arial,sans-serif;text-align:left;background:#10121c;box-shadow:0 12px 45px #05092738;border:1px solid #494b65;border-radius:13px;overflow:hidden;color:#f5f5ff;container-type:inline-size}
+.msBar,.msView{display:flex}.msBar{align-items:center;padding:2.1cqw 3cqw;gap:1.7cqw;background:#24283a;font-size:clamp(11px,2.4cqw,14px)}.msBar img{width:4cqw}.msBar span{margin-left:auto;color:#bec2d6}.msNav{background:#191c2b;width:34%;padding:5cqw 1.6cqw}.msNav strong{display:block;color:#a6abc8;font-size:clamp(9px,2cqw,12px);padding:0 2cqw 2cqw}.msNav button{display:block;font-size:clamp(11px,2.65cqw,16px);text-align:left;width:100%;padding:1.9cqw 2cqw;border-radius:1.5cqw;margin:0 0 .6cqw}.msNav button:hover{background:#303448}.msNav button[aria-pressed=true]{background:#6654c7}.msModes{width:66%;padding:4cqw;font-size:clamp(11px,2.5cqw,14px);color:#b4bad1}.msModes strong{font-size:clamp(15px,4cqw,24px);color:white;letter-spacing:-.03em}.msMark{background:radial-gradient(ellipse at center,#20374a,#1b1f30 70%);margin:2cqw 0 3cqw;border-radius:2cqw;display:grid;place-items:center;position:relative;height:27cqw}.msMark img{width:16cqw}.msMark b{position:absolute;top:2cqw;right:2cqw;font-size:clamp(8px,1.8cqw,11px);color:#57edac}#msFormats{color:white;font-weight:600;line-height:1.8;min-height:3.6em}
+@media(max-width:740px){#media-studio{padding-block:40px;gap:26px}header.wrap nav{flex-wrap:wrap;row-gap:7px}nav a[href="#navod"]{display:none}}</style></head>
 <body><header class="wrap"><a class="logo" href="/"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="14" height="14" rx="4"/><rect x="19" y="1" width="14" height="14" rx="7"/><rect x="1" y="19" width="14" height="14" rx="4"/><rect x="19" y="19" width="14" height="14" rx="4"/></svg>RM Apps</a>
-<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#navod">Inštalácia</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
+<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#media-studio">RM Media Studio</a><a href="#navod">Inštalácia</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
 <main class="wrap"><section class="hero" id="kurier">
 <div><div class="app"><img src="icon.png" alt=""><div>Pre Android<i></i><span>Zadarmo</span></div></div>
 <h1>Kuriér <span>Denník</span></h1>
@@ -96,18 +99,44 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <div class="feature"><b><svg viewBox="0 0 24 24"><path d="M3 4v17h18M6 15l5-6 4 3 6-8"/></svg></b><div><h3>História cien</h3><p>Porovnaj ceny rovnakého výrobku podľa nákupov, ktoré máš uložené v telefóne.</p></div></div>
 <div class="feature"><b><svg viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8z"/></svg></b><div><h3>Mesačný rozpočet</h3><p>Nastav si limit výdavkov a sleduj, koľko ti do konca mesiaca ešte zostáva.</p></div></div>
 </section>
+<section class="hero" id="media-studio">
+<div><div class="app"><img src="rm-media.png" alt=""><div>Pre Windows<i></i><span>Zadarmo</span></div></div>
+<h2>RM Media <span>Studio</span></h2>
+<p class="intro">Premeň video na GIF, ulož si zvuk z videa ako MP3 alebo zmeň formát fotografie. Súbory zostanú v počítači. Konverzia funguje aj bez internetu.</p>
+<div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/media-v1.0/RMMediaStudio-win-x64.zip"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť pre Windows</a>
+<a class="guide" href="#windows-help">Ako spustiť ↓</a></div>
+<div class="meta">Windows 10/11 x64<i></i>Verzia 1.0<i></i>ZIP · 72,77 MB<span id="mcount"></span></div>
+<a class="msSource" href="https://github.com/robusssss/robusssss.github.io/releases/download/media-v1.0/FFmpeg-sources.zip">Zdrojové súbory a licencie FFmpegu ↓</a>
+</div>
+<div class="msPreview">
+<div class="msShell">
+<div class="msBar"><img src="rm-media.png" alt="">RM Media Studio <span>—　 □　 ×</span></div>
+<div class="msView">
+<div class="msNav"><strong>NÁSTROJE</strong>
+<button aria-pressed="true" data-t="Konvertor videa" data-f="MP4 AVI MKV MOV WEBM">Video</button>
+<button aria-pressed="false" data-t="Konvertor hudby" data-f="MP3 WAV FLAC AAC OGG">Hudba</button>
+<button aria-pressed="false" data-t="Konvertor obrázkov" data-f="JPG PNG WEBP BMP">Obrázky</button>
+<button aria-pressed="false" data-t="GIF animácie" data-f="GIF">GIF animácie</button>
+<button aria-pressed="false" data-t="Extrahovanie zvuku" data-f="MP3 WAV FLAC AAC">Extrahovať zvuk</button></div>
+<div class="msModes"><strong id="msTitle">Konvertor videa</strong>
+<div class="msMark"><img src="rm-media.png" alt=""><b>● OFFLINE</b></div>
+<div aria-live="polite">Výstupné formáty<div id="msFormats">MP4　AVI　MKV　MOV　WEBM</div></div>
+</div></div></div>
+<p>Ukážka formátov · Vyber nástroj vľavo</p></div></section>
 <section class="help" id="navod"><div><h2>Inštalácia a pomoc</h2><div class="links"><a href="https://github.com/robusssss/kurier/releases/tag/latest">Kuriér Denník na GitHube ↗</a><a href="https://github.com/robusssss/moje-blocky/releases/latest">Moje bločky na GitHube ↗</a></div></div>
-<div><details open><summary>Ako nainštalujem aplikáciu?</summary><ol><li>Na telefóne s Androidom ťukni na <strong>Stiahnuť APK</strong>. Z GitHubu sa podľa výberu stiahne <strong>kurier.apk</strong> alebo <strong>moje-blocky.apk</strong>.</li><li>Otvor ho v priečinku Stiahnuté. Ak Android vyžiada povolenie na inštaláciu, udeľ ho iba aplikácii, cez ktorú súbor otváraš, a iba ak zdroju dôveruješ.</li><li>Potvrď inštaláciu. Potom môžeš povolenie opäť vypnúť.</li></ol></details>
+<div><details open id="windows-help"><summary>Ako spustím RM Media Studio vo Windows?</summary><p>Klikni na <strong>Stiahnuť pre Windows</strong>. Pravým tlačidlom klikni na ZIP, vyber <strong>Extrahovať všetko</strong> a otvor <strong>RMMediaStudio.exe</strong>. FFmpeg aj .NET sú súčasťou balíka. Aplikácia nemá digitálny podpis.</p></details><details open><summary>Ako nainštalujem aplikáciu?</summary><ol><li>Na telefóne s Androidom ťukni na <strong>Stiahnuť APK</strong>. Z GitHubu sa podľa výberu stiahne <strong>kurier.apk</strong> alebo <strong>moje-blocky.apk</strong>.</li><li>Otvor ho v priečinku Stiahnuté. Ak Android vyžiada povolenie na inštaláciu, udeľ ho iba aplikácii, cez ktorú súbor otváraš, a iba ak zdroju dôveruješ.</li><li>Potvrď inštaláciu. Potom môžeš povolenie opäť vypnúť.</li></ol></details>
 <details><summary>Prečo prehliadač upozorňuje na možný škodlivý súbor?</summary><p>Inštalačný súbor APK pochádza z GitHubu mimo Obchodu Play. Upozornenie sa môže zobraziť aj pri podpísanom súbore. Over si zdroj a názov súboru. Ak máš pochybnosti, inštaláciu zruš.</p></details>
 <details><summary>Ako získam aktualizácie?</summary><p>Pri otvorení s internetovým pripojením aplikácia pri zapnutej kontrole aktualizácií vyhľadá novú verziu na GitHube. Ak je dostupná, ponúkne ti stiahnutie. Inštaláciu potvrdíš v Androide.</p></details>
 <details><summary>Kde sú uložené moje údaje?</summary><p>Záznamy aj fotografie bločkov sa ukladajú v telefóne. V aplikácii Moje bločky si môžeš vytvoriť lokálnu zálohu vo formáte ZIP. Odinštalovaním môžeš o uložené údaje prísť.</p></details></div></section></main>
 <footer class="wrap" id="podmienky">
 <div><strong>© 2026 RM Apps · Všetky práva vyhradené</strong> · <a href="/admin/">Štatistiky</a>
-<p style="margin-top:8px">Všetky aplikácie publikované pod značkou RM Apps sú určené na bezplatné používanie. Ich predaj, platená distribúcia a ďalšie komerčné šírenie bez predchádzajúceho písomného súhlasu držiteľa práv sú zakázané, pokiaľ zákon neustanovuje inak.</p></div>
+<p style="margin-top:8px">Všetky aplikácie publikované pod značkou RM Apps sú určené na bezplatné používanie. Ich predaj, platená distribúcia a ďalšie komerčné šírenie bez predchádzajúceho písomného súhlasu držiteľa práv sú zakázané, pokiaľ zákon neustanovuje inak. Tieto podmienky sa nevzťahujú na FFmpeg ani iné súčasti tretích strán, ktoré majú vlastné licencie.</p></div>
 </footer>
 <dialog id="zoom"><button class="circle" aria-label="Zavrieť">×</button><img alt="Zväčšená ukážka"></dialog>
 <script>
 const el=id=>document.getElementById(id),phones=[...document.querySelectorAll('.phone')],zoom=el('zoom');let selected=0;
+document.querySelectorAll('.msNav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.msNav button').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));el('msTitle').textContent=b.dataset.t;el('msFormats').textContent=b.dataset.f.split(' ').join('　')});
+document.querySelector('.guide[href="#windows-help"]').onclick=()=>el('windows-help').open=true;
 function show(i){selected=(i+3)%3;phones.forEach((p,j)=>{p.className='phone '+['center','right','left'][(j-selected+3)%3];document.querySelectorAll('.dots i')[j].classList.toggle('active',selected===j)});el('caption').textContent=phones[selected].firstChild.alt}
 phones.forEach((p,i)=>p.onclick=()=>{if(i!==selected)return show(i);zoom.querySelector('img').alt=p.firstChild.alt;zoom.querySelector('img').src=p.firstChild.src;zoom.showModal()});
 document.querySelectorAll('.receipts button').forEach(button=>button.onclick=()=>{
@@ -120,6 +149,10 @@ zoom.onclick=()=>zoom.close();el('next').onclick=()=>show(selected+1);el('prev')
 let x;const g=document.querySelector('.phones');g.ontouchstart=e=>x=e.touches[0].clientX;g.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)show(selected-Math.sign(dx))};
 try{document.documentElement.classList.toggle('light',localStorage.rmTheme==='light')}catch{}
 el('theme').onclick=()=>{let light=document.documentElement.classList.toggle('light');try{localStorage.rmTheme=light?'light':'dark'}catch{}};
+fetch('https://api.github.com/repos/robusssss/robusssss.github.io/releases/tags/media-v1.0').then(r=>r.json()).then(r=>{
+ const media=r.assets?.find(a=>a.name==='RMMediaStudio-win-x64.zip');
+ if(media){el('mcount').textContent=' · Stiahnutia tejto verzie: '+media.download_count;el('mcount').style.marginLeft='5px'}
+}).catch(()=>{});
 fetch('https://api.github.com/repos/robusssss/kurier/releases/tags/latest').then(r=>r.json()).then(r=>{
  const apk=r.assets.find(a=>a.name==='kurier.apk'&&a.state==='uploaded');if(!apk)return;
  el('ver').textContent='Verzia '+r.name.replace(/^Kuriér Denník /,'');el('size').textContent=(apk.size/1e6).toFixed(2).replace('.',',')+' MB';
