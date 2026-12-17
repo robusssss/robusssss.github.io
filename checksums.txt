@@ -1,2 +1,2 @@
-3bcecc05dda7e3596906ff273992e852c66f45ac5b718ec3adf9ec3916298d7d  RMMediaStudio-win-x64.zip
-f21e8f6cde88371401de4f1526aa3f9efc1da239a14faaaa7bede2372b16581a  FFmpeg-sources.zip
+ba5b8e32748ba17027b89286825f8034c71dd226734cc57b4043cdd473ae942e  FFmpeg-sources.zip
+50525d1e5175fa667a3eb11e3c2dcc33166a37cc358d4719c168f69315cbad7f  RMMediaStudio-win-x64.zip

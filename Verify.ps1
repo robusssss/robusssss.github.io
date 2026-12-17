@@ -31,7 +31,7 @@ try {
   $ff = $null
   for ($i=0; $i -lt 60; $i++) {
     Start-Sleep -Milliseconds 500
-    $ff = Get-ChildItem "$env:TEMP\RMStudio-*\ffmpeg.exe" -ErrorAction SilentlyContinue | Where-Object { (Get-FileHash $_.FullName).Hash -eq '9223fc9290384ea1c472d5b394ba86572cf776dbded60576b7f2c0036c7b382e' } | Select-Object -First 1
+    $ff = Get-ChildItem "$env:TEMP\RMStudio-*\ffmpeg.exe" -ErrorAction SilentlyContinue | Where-Object { (Get-FileHash $_.FullName).Hash -eq '2fb8bde978ea0263c7a08bc116acc367ac499adf8c611220d370dbd765e84c78' } | Select-Object -First 1
     if ($ff) { break }
   }
   if (!$ff) { throw 'Embedded FFmpeg not found' }
