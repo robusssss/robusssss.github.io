@@ -1,0 +1,21 @@
+name: Strážca 1.0.6
+on:
+  push:
+    branches: [strazca-1.0.6-assets]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the signed APK and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat chunks/p* > strazca.apk
+          echo '275cdfb551cd1d1bcaaae036327ec46f14d5055f1b64041d31ce17cdae500616  strazca.apk' | sha256sum -c -
+          gh release create strazca-v1.0.6 strazca.apk --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --latest=false --title 'RM Strážca termínov 1.0.6' --notes-file README.md
