@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="sk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RM Apps • Kuriér Denník, Moje bločky, RM Strážca termínov a RM Media Studio</title>
+<title>RM Apps • Kuriér Denník, Moje bločky, RM Strážca termínov, RM Media Studio a RM PDF Studio</title>
 <meta property="og:title" content="RM Apps">
 <meta property="og:site_name" content="RM Apps">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robusssss.github.io/">
 <meta property="og:description" content="Bezplatné aplikácie pre Android a Windows.">
-<meta name="description" content="Sleduj platnosť dokladov v RM Strážcovi termínov. Premeň video, zvuk a obrázky v RM Media Studio pre Windows. Sleduj zárobky a tankovanie v Kuriér Denníku alebo skenuj nákupy a porovnávaj ceny v aplikácii Moje bločky.">
+<meta name="description" content="Upravuj a tlač PDF v RM PDF Studio. Sleduj platnosť dokladov v RM Strážcovi termínov. Premeň video, zvuk a obrázky v RM Media Studio pre Windows. Sleduj zárobky a tankovanie v Kuriér Denníku alebo skenuj nákupy a porovnávaj ceny v aplikácii Moje bločky.">
 <link rel="icon" href="icon.png">
 <style>
 @font-face{font-family:Jakarta;src:url(font.ttf);font-weight:200 800;font-display:swap}
@@ -69,9 +69,13 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 #strazca h2 span{color:var(--green)}.sNote{max-width:440px;margin:20px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
 @media(min-width:741px) and (max-width:980px){header.wrap nav{gap:14px;font-size:13px}}
 @media(max-width:740px){#strazca{padding-block:42px}.sNote{margin-inline:auto}header.wrap nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center;font-size:14px}}
+#pdf-studio{padding-block:58px;gap:4%;grid-template-columns:46% 50%}#pdf-studio h2{font-size:clamp(38px,4.65vw,66px);letter-spacing:-.06em;line-height:1.13;margin:20px 0}#pdf-studio h2 span{color:var(--green)}
+.pdfPreview{width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;box-shadow:0 12px 40px #0003}.pdfPreview img{width:100%;height:auto;display:block}
+@media(min-width:741px) and (max-width:1100px){header.wrap nav{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:13px}header.wrap nav a[href="#navod"]{display:none}}
+@media(max-width:740px){#pdf-studio{padding-block:36px}header.wrap nav a[href="#navod"]{display:block}}
 </style></head>
 <body><header class="wrap"><a class="logo" href="/"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="14" height="14" rx="4"/><rect x="19" y="1" width="14" height="14" rx="7"/><rect x="1" y="19" width="14" height="14" rx="4"/><rect x="19" y="19" width="14" height="14" rx="4"/></svg>RM Apps</a>
-<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#strazca">Strážca termínov</a><a href="#media-studio">RM Media Studio</a><a href="#navod">Inštalácia</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
+<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#strazca">Strážca termínov</a><a href="#media-studio">RM Media Studio</a><a href="#pdf-studio">RM PDF Studio</a><a href="#navod">Inštalácia</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
 <main class="wrap"><section class="hero" id="kurier">
 <div><div class="app"><img src="icon.png" alt=""><div>Pre Android<i></i><span>Zadarmo</span></div></div>
 <h1>Kuriér <span>Denník</span></h1>
@@ -140,8 +144,18 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <div aria-live="polite">Výstupné formáty<div id="msFormats">MP4　AVI　MKV　MOV　WEBM</div></div>
 </div></div></div>
 <p>Ukážka formátov · Vyber nástroj vľavo</p></div></section>
+<section class="hero" id="pdf-studio">
+<div><div class="app"><img src="pdf-studio.png" alt=""><div>Pre Windows<i></i><span>Zadarmo</span></div></div>
+<h2>RM PDF <span>Studio</span></h2>
+<p class="intro">Spoj PDF a obrázky do jedného dokumentu, otoč strany alebo zmeň ich poradie. Pridaj vodoznak, ulož vybrané strany alebo ich rovno vytlač. <strong>Všetko funguje offline bez inštalácie.</strong></p>
+<div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/pdfstudio-v1.0.1/RMPDFStudio-1.0.1-Windows-x64.zip"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť pre Windows</a>
+<a class="guide" href="#pdf-help">Ako spustiť ↓</a></div>
+<div class="meta">Windows 10/11 x64<i></i>Verzia 1.0.1<i></i>ZIP · 52,06 MB<span id="pdfcount"></span></div>
+</div>
+<button class="pdfPreview" aria-label="Zväčšiť náhľad RM PDF Studio"><img loading="lazy" src="pdf-preview.png" width="1100" height="760" alt="RM PDF Studio s ukážkovým dokumentom a nástrojmi na úpravu strán"></button>
+</section>
 <section class="help" id="navod"><div><h2>Inštalácia a pomoc</h2><div class="links"><a href="https://github.com/robusssss/kurier/releases/tag/latest">Kuriér Denník na GitHube ↗</a><a href="https://github.com/robusssss/moje-blocky/releases/latest">Moje bločky na GitHube ↗</a><a href="https://github.com/robusssss/robusssss.github.io/releases/tag/strazca-v1.0.6">Strážca termínov na GitHube ↗</a></div></div>
-<div><details open id="windows-help"><summary>Ako spustím RM Media Studio vo Windows?</summary><p>Klikni na <strong>Stiahnuť pre Windows</strong>. Pravým tlačidlom klikni na ZIP, vyber <strong>Extrahovať všetko</strong> a otvor <strong>RMMediaStudio.exe</strong>. FFmpeg aj .NET sú súčasťou balíka. Aplikácia nemá digitálny podpis.</p></details><details open><summary>Ako nainštalujem aplikáciu?</summary><ol><li>Na telefóne s Androidom ťukni na <strong>Stiahnuť APK</strong>. Z GitHubu sa podľa výberu stiahne <strong>kurier.apk</strong>, <strong>moje-blocky.apk</strong> alebo <strong>strazca.apk</strong>.</li><li>Otvor ho v priečinku Stiahnuté. Ak Android vyžiada povolenie na inštaláciu, udeľ ho iba aplikácii, cez ktorú súbor otváraš, a iba ak zdroju dôveruješ.</li><li>Potvrď inštaláciu. Potom môžeš povolenie opäť vypnúť.</li></ol></details>
+<div><details id="pdf-help"><summary>Ako spustím RM PDF Studio vo Windows?</summary><p>Klikni pravým tlačidlom na stiahnutý ZIP a vyber <strong>Extrahovať všetko</strong>. V rozbalenom priečinku spusti <strong>RMPDFStudio.exe</strong>. Priečinky <strong>app</strong> a <strong>runtime</strong> nechaj vedľa neho. Java je súčasťou balíka. Program nemá digitálny podpis.</p></details><details open id="windows-help"><summary>Ako spustím RM Media Studio vo Windows?</summary><p>Klikni na <strong>Stiahnuť pre Windows</strong>. Pravým tlačidlom klikni na ZIP, vyber <strong>Extrahovať všetko</strong> a otvor <strong>RMMediaStudio.exe</strong>. FFmpeg aj .NET sú súčasťou balíka. Aplikácia nemá digitálny podpis.</p></details><details open><summary>Ako nainštalujem aplikáciu?</summary><ol><li>Na telefóne s Androidom ťukni na <strong>Stiahnuť APK</strong>. Z GitHubu sa podľa výberu stiahne <strong>kurier.apk</strong>, <strong>moje-blocky.apk</strong> alebo <strong>strazca.apk</strong>.</li><li>Otvor ho v priečinku Stiahnuté. Ak Android vyžiada povolenie na inštaláciu, udeľ ho iba aplikácii, cez ktorú súbor otváraš, a iba ak zdroju dôveruješ.</li><li>Potvrď inštaláciu. Potom môžeš povolenie opäť vypnúť.</li></ol></details>
 <details><summary>Prečo prehliadač upozorňuje na možný škodlivý súbor?</summary><p>Inštalačný súbor APK pochádza z GitHubu mimo Obchodu Play. Upozornenie sa môže zobraziť aj pri podpísanom súbore. Over si zdroj a názov súboru. Ak máš pochybnosti, inštaláciu zruš.</p></details>
 <details><summary>Ako zapnem pripomienky v Strážcovi?</summary><p>Po inštalácii alebo aktualizácii otvor aplikáciu. V časti <strong>Nastavenia → Inteligentné upozornenia</strong> zapni upozornenia a povoľ ich aj v Androide. Ak vidíš možnosť povoliť presné budíky a pripomienky, zapni ju pre presnejšie doručenie. Pri termíne vyber dni aj čas pripomienky.</p><p>Po reštarte sa pripomienky obnovia po odomknutí telefónu. Ak aplikáciu v nastaveniach Androidu vynútene zastavíš, znova ju otvor. Zvuk a vibrácie závisia aj od nastavení telefónu.</p></details>
 <details><summary>Ako získam aktualizácie?</summary><p>Pri aplikácii RM Strážca termínov si novú verziu stiahni z tejto stránky a otvor APK bez odinštalovania pôvodnej podpísanej verzie. Pri ostatných aplikáciách pre Android s internetovým pripojením aplikácia pri zapnutej kontrole aktualizácií vyhľadá novú verziu na GitHube. Ak je dostupná, ponúkne ti stiahnutie. Inštaláciu potvrdíš v Androide.</p></details>
@@ -155,9 +169,14 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 const el=id=>document.getElementById(id),phones=[...document.querySelectorAll('.phone')],zoom=el('zoom');let selected=0;
 document.querySelectorAll('.msNav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.msNav button').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));el('msTitle').textContent=b.dataset.t;el('msFormats').textContent=b.dataset.f.split(' ').join('　')});
 document.querySelector('.guide[href="#windows-help"]').onclick=()=>el('windows-help').open=true;
+document.querySelector('.guide[href="#pdf-help"]').onclick=()=>el('pdf-help').open=true;
+fetch('https://api.github.com/repos/robusssss/robusssss.github.io/releases/tags/pdfstudio-v1.0.1').then(r=>r.json()).then(r=>{
+ const zip=r.assets?.find(a=>a.name==='RMPDFStudio-1.0.1-Windows-x64.zip');
+ if(zip)el('pdfcount').textContent='  · Stiahnutia tejto verzie: '+zip.download_count;
+}).catch(()=>{});
 function show(i){selected=(i+3)%3;phones.forEach((p,j)=>{p.className='phone '+['center','right','left'][(j-selected+3)%3];document.querySelectorAll('.dots i')[j].classList.toggle('active',selected===j)});el('caption').textContent=phones[selected].firstChild.alt}
 phones.forEach((p,i)=>p.onclick=()=>{if(i!==selected)return show(i);zoom.querySelector('img').alt=p.firstChild.alt;zoom.querySelector('img').src=p.firstChild.src;zoom.showModal()});
-document.querySelectorAll('.receipts button').forEach(button=>button.onclick=()=>{
+document.querySelectorAll('.receipts button, .pdfPreview').forEach(button=>button.onclick=()=>{
  const img=button.querySelector('img');
  zoom.querySelector('img').src=img.src;
  zoom.querySelector('img').alt=img.alt;
