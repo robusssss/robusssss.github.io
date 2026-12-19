@@ -1,0 +1,25 @@
+name: Publish RM PDF Studio Android 1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pdfstudio-android-100.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify and publish the signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=RM-PDF-Studio-1.0.0.apk
+          for sha in 8bac3ab5d5fa8d7db5630dcbf188999e9578e7c9 594e10841eb4a6f95d30626f56a3c800ffc7181f 99bbf71e387abc7cadfe13820b03bfa48ceaf940 87f26e2c9509422f89fa351ea4829d9a5795495e 7aa5afd305bfedfe3bfaf3ffb9a471c991142406 677447f5084dbdb3d134e02823e3f513665c484a 5a48bbccaaea05e3a2e87aa2fe17320f3c0839e2 a7784c4b2827b6b5029bba772d7a24895a9b00ae 18a6dafe889835d70187351caaabd67ef7578f6a e7a7db3936cfbf981370378a562395580aec5bbc 6c02f8a4b2488da4666aa17aa63e09a4b9d0f217 bd5c9b7c778e586c285f20f969dbbde0a7c47932 705a404861504c790d63a6448c7cea2f14af7fc3 b0e422d001b96769d39476ac75fbad2f24aae99d b36578f21a377b0c0b9965bbcc1447ab85de9ea1 51a5c553ff44aa4e6ec04eb2cfe61e84e117a459 74592f6cdb3282610c48bd466415dacf70591c8f 0333baddae33dac3943ffea87f30c5f4df2dabad; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$sha" --jq .content | base64 -d >> "$file"
+          done
+          echo "cb730f6635649beda8a337b2c8810d87d6aa7f305e47752102db56d2e27bd861  $file" | sha256sum -c -
+          unzip -tq "$file"
+          gh release create pdfstudio-android-v1.0.0 "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'RM PDF Studio – Android 1.0.0' --notes 'Prvé stabilné vydanie pre Android 7.0 a novší, podpísané trvalým kľúčom RM Apps a otestované na telefóne s Androidom 15. Otváranie PDF, skenovanie dokumentov, prevod obrázkov, úpravy strán, OCR a tlač. Stiahni APK a nainštaluj ho. Zdrojový kód zostáva súkromný. Ak používaš staršiu testovaciu verziu s vývojovým podpisom, pred odinštalovaním si zálohuj údaje.'
