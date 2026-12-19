@@ -64,32 +64,33 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 #media-studio{padding-block:68px;gap:4%;grid-template-columns:46% 50%}#media-studio h2{font-size:clamp(38px,4.65vw,66px);letter-spacing:-.06em;line-height:1.13;margin:20px 0}#media-studio h2 span,.msSource{color:var(--green)}.msSource{display:inline-block;font-size:13px;margin-top:12px}.msSource:hover{text-decoration:underline}
 .msPreview{width:100%;text-align:center;min-width:0}.msPreview p{font-size:13px;color:var(--muted);margin:16px 0 0}.msShell{font-family:"Segoe UI",Arial,sans-serif;text-align:left;background:#10121c;box-shadow:0 12px 45px #05092738;border:1px solid #494b65;border-radius:13px;overflow:hidden;color:#f5f5ff;container-type:inline-size}
 .msBar,.msView{display:flex}.msBar{align-items:center;padding:2.1cqw 3cqw;gap:1.7cqw;background:#24283a;font-size:clamp(11px,2.4cqw,14px)}.msBar img{width:4cqw}.msBar span{margin-left:auto;color:#bec2d6}.msNav{background:#191c2b;width:34%;padding:5cqw 1.6cqw}.msNav strong{display:block;color:#a6abc8;font-size:clamp(9px,2cqw,12px);padding:0 2cqw 2cqw}.msNav button{display:block;font-size:clamp(11px,2.65cqw,16px);text-align:left;width:100%;padding:1.9cqw 2cqw;border-radius:1.5cqw;margin:0 0 .6cqw}.msNav button:hover{background:#303448}.msNav button[aria-pressed=true]{background:#6654c7}.msModes{width:66%;padding:4cqw;font-size:clamp(11px,2.5cqw,14px);color:#b4bad1}.msModes strong{font-size:clamp(15px,4cqw,24px);color:white;letter-spacing:-.03em}.msMark{background:radial-gradient(ellipse at center,#20374a,#1b1f30 70%);margin:2cqw 0 3cqw;border-radius:2cqw;display:grid;place-items:center;position:relative;height:27cqw}.msMark img{width:16cqw}.msMark b{position:absolute;top:2cqw;right:2cqw;font-size:clamp(8px,1.8cqw,11px);color:#57edac}#msFormats{color:white;font-weight:600;line-height:1.8;min-height:3.6em}
-@media(max-width:740px){#media-studio{padding-block:40px;gap:26px}header.wrap nav{flex-wrap:wrap;row-gap:7px}nav a[href="#navod"]{display:none}}#strazca{padding-block:70px;border-bottom:1px solid var(--rule)}
+@media(max-width:740px){#media-studio{padding-block:40px;gap:26px}header.wrap nav{flex-wrap:wrap;row-gap:7px}}#strazca{padding-block:70px;border-bottom:1px solid var(--rule)}
 #strazca h2{font-size:clamp(41px,5.4vw,74px);letter-spacing:-.055em;line-height:1.04;margin:22px 0}
 #strazca h2 span{color:var(--green)}.sNote{max-width:440px;margin:20px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
 @media(min-width:741px) and (max-width:980px){header.wrap nav{gap:14px;font-size:13px}}
 @media(max-width:740px){#strazca{padding-block:42px}.sNote{margin-inline:auto}header.wrap nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center;font-size:14px}}
 #pdf-studio{padding-block:58px;gap:4%;grid-template-columns:46% 50%}#pdf-studio h2{font-size:clamp(38px,4.65vw,66px);letter-spacing:-.06em;line-height:1.13;margin:20px 0}#pdf-studio h2 span{color:var(--green)}
 .pdfPreview{width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;box-shadow:0 12px 40px #0003}.pdfPreview img{width:100%;height:auto;display:block}
-@media(min-width:741px) and (max-width:1100px){header.wrap nav{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:13px}header.wrap nav a[href="#navod"]{display:none}}
-@media(max-width:740px){#pdf-studio{padding-block:36px}header.wrap nav a[href="#navod"]{display:block}}
+@media(min-width:741px) and (max-width:1100px){header.wrap nav{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:13px}}
+@media(max-width:740px){#pdf-studio{padding-block:36px}}
 #pdf-android{padding-block:58px;gap:4%;grid-template-columns:46% 50%;border-top:1px solid var(--rule)}#pdf-android h2{font-size:clamp(38px,4.65vw,66px);letter-spacing:-.06em;line-height:1.13;margin:20px 0}#pdf-android h2 span,.pdfOther{color:var(--green)}.pdfOther{display:inline-block;margin-top:12px;font-size:14px;font-weight:650}.pdfAndroidVisual{width:100%;display:flex;align-items:center;justify-content:center;gap:16px}.pdfAndroidFeatures{width:100%;background:var(--tile);border:1px solid var(--rule);border-radius:24px;padding:24px;text-align:left}.pdfAndroidFeatures>img{width:70px;height:70px;object-fit:contain;border-radius:16px}.pdfAndroidFeatures h3{margin:12px 0 16px;font-size:21px}.pdfAndroidGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px;font-weight:650}.pdfAndroidGrid div{border:1px solid var(--rule);border-radius:12px;padding:13px;color:var(--fg)}.pdfAndroidShot{max-width:250px;min-width:0;width:53%;padding:0;border:1px solid var(--rule);border-radius:23px;background:var(--tile);overflow:hidden;cursor:zoom-in;box-shadow:0 12px 40px #0003;flex:none}.pdfAndroidShot img{display:block;width:100%;height:auto}.pdfAndroidVisual:has(.pdfAndroidShot) .pdfAndroidFeatures{padding:16px}.pdfAndroidVisual:has(.pdfAndroidShot) .pdfAndroidGrid{grid-template-columns:1fr;gap:7px}.pdfAndroidVisual:has(.pdfAndroidShot) .pdfAndroidGrid div{padding:10px}
 @media(max-width:980px){.pdfAndroidVisual:has(.pdfAndroidShot){flex-direction:column}.pdfAndroidVisual:has(.pdfAndroidShot) .pdfAndroidGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:740px){#pdf-android{padding-block:36px}.pdfAndroidVisual{max-width:450px}}
 /* Android app screenshots */
-.pdfAndroidGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px;width:100%}.pdfAndroidGallery .pdfAndroidShot{max-width:none;min-width:0;width:100%;padding:0;border:1px solid var(--rule);border-radius:18px;background:var(--tile);overflow:hidden;cursor:zoom-in;display:flex;flex-direction:column;box-shadow:0 12px 40px #0003}.pdfAndroidGallery .pdfAndroidShot img{width:100%;aspect-ratio:0.47;object-fit:contain;height:auto;display:block;background:#0b1221;transition:opacity .2s}.pdfAndroidGallery .pdfAndroidShot:hover img{opacity:.9}.pdfAndroidGallery .pdfAndroidShot span{display:grid;place-items:center;min-height:44px;padding:8px 4px;font-size:12px;font-weight:650;color:var(--fg);text-align:center;line-height:1.3}.pdfGitHub{text-decoration:underline;text-underline-offset:3px}.pdfAndroidGallery .pdfAndroidShot:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.pdfAndroidGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px;width:100%}.pdfAndroidGallery .pdfAndroidShot{max-width:none;min-width:0;width:100%;padding:0;border:1px solid var(--rule);border-radius:18px;background:var(--tile);overflow:hidden;cursor:zoom-in;display:flex;flex-direction:column;box-shadow:0 12px 40px #0003}.pdfAndroidGallery .pdfAndroidShot img{width:100%;aspect-ratio:0.47;object-fit:contain;height:auto;display:block;background:#0b1221;transition:opacity .2s}.pdfAndroidGallery .pdfAndroidShot:hover img{opacity:.9}.pdfAndroidGallery .pdfAndroidShot span{display:grid;place-items:center;min-height:44px;padding:8px 4px;font-size:12px;font-weight:650;color:var(--fg);text-align:center;line-height:1.3}.pdfGitHub{display:block;width:fit-content;text-decoration:underline;text-underline-offset:3px}@media(max-width:740px){.pdfGitHub{margin-inline:auto}}.pdfAndroidGallery .pdfAndroidShot:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media(min-width:741px){header.wrap nav{gap:clamp(12px,1.8vw,26px);flex-wrap:wrap;justify-content:flex-end}}
 @media(max-width:740px){.pdfAndroidGallery{max-width:480px;gap:8px;margin:auto}.pdfAndroidGallery .pdfAndroidShot{border-radius:12px}.pdfAndroidGallery .pdfAndroidShot span{font-size:11px}}
 </style></head>
 <body><header class="wrap"><a class="logo" href="/"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="14" height="14" rx="4"/><rect x="19" y="1" width="14" height="14" rx="7"/><rect x="1" y="19" width="14" height="14" rx="4"/><rect x="19" y="19" width="14" height="14" rx="4"/></svg>RM Apps</a>
-<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#strazca">Strážca termínov</a><a href="#media-studio">RM Media Studio</a><a href="#pdf-studio">RM PDF Studio</a><a href="#pdf-android">PDF Studio Android</a><a href="#navod">Inštalácia</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
+<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#strazca">Strážca termínov</a><a href="#media-studio">RM Media Studio</a><a href="#pdf-studio">RM PDF Studio</a><a href="#pdf-android">PDF Studio Android</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
 <main class="wrap"><section class="hero" id="kurier">
 <div><div class="app"><img src="icon.png" alt=""><div>Pre Android<i></i><span>Zadarmo</span></div></div>
 <h1>Kuriér <span>Denník</span></h1>
 <p class="intro">Koľko ti zostane po natankovaní? Zapisuj si zmeny, kilometre a tržby. Denník ti ukáže zárobok po odpočítaní paliva za hodinu aj za kilometer.</p>
 <div class="actions"><a class="download" href="https://github.com/robusssss/kurier/releases/download/latest/kurier.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK</a>
-<a class="guide" href="#navod">Ako nainštalovať <svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
-<div class="meta">Android 7.0+ <i></i><span id="ver">Verzia 1.15</span><i></i><span id="size">57,03 MB</span><span id="count"></span></div></div>
+</div>
+<div class="meta">Android 7.0+ <i></i><span id="ver">Verzia 1.15</span><i></i><span id="size">57,03 MB</span><span id="count"></span></div>
+<a class="pdfOther pdfGitHub" href="https://github.com/robusssss/kurier/releases/tag/latest">Vydanie na GitHube · APK na stiahnutie ↗</a></div>
 <div class="gallery" aria-label="Ukážky aplikácie">
 <div class="map"><svg viewBox="0 0 660 570" preserveAspectRatio="xMidYMid slice"><defs><pattern id="grid" width="148" height="112" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)"><path d="M0 0H148V112H0ZM54 0V112M100 0V67M0 67H148M54 33H148M28 67V112"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)" stroke="none"/><path d="M-20 240L216 130Q238 120 258 145L367 290 682 157M180 600L470 310 545 342 660 298" stroke-width="8"/></svg></div>
 <div class="phones"><button class="phone center"><img src="1.png" alt="Prehľad kuriéra"></button><button class="phone right"><img src="2.png" alt="Denník zmien"></button><button class="phone left"><img src="3.png" alt="Tankovanie"></button></div>
@@ -104,8 +105,9 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <h2>Moje <span>bločky</span></h2>
 <p class="intro">Odfoť bloček a skontroluj načítané položky. Pozri si, koľko míňaš na potraviny či drogériu a kde si naposledy kúpil rovnaký výrobok lacnejšie.</p>
 <div class="actions"><a class="download" aria-label="Stiahnuť APK Moje bločky" href="https://github.com/robusssss/moje-blocky/releases/latest/download/moje-blocky.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK</a>
-<a class="guide" href="#navod">Ako nainštalovať <svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
-<div class="meta">Android 7.0+ <i></i><span id="bver">Verzia 1.0</span><i></i><span id="bsize">80,51 MB</span><span id="bcount"></span></div></div>
+</div>
+<div class="meta">Android 7.0+ <i></i><span id="bver">Verzia 1.0</span><i></i><span id="bsize">80,51 MB</span><span id="bcount"></span></div>
+<a class="pdfOther pdfGitHub" href="https://github.com/robusssss/moje-blocky/releases/latest">Vydanie na GitHube · APK na stiahnutie ↗</a></div>
 <div class="receipts" role="group" aria-label="Ukážky aplikácie Moje bločky">
 <button aria-label="Zväčšiť prehľad výdavkov"><img src="blocky-prehlad.webp" width="319" height="698" alt="Prehľad výdavkov v aplikácii Moje bločky">Prehľad výdavkov</button>
 <button aria-label="Zväčšiť skenovanie bločka"><img src="blocky-sken.webp" width="334" height="702" alt="Skenovanie bločka a údaje o doklade">Skenovanie bločka</button>
@@ -120,8 +122,9 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <h2>RM Strážca<br><span>termínov</span></h2>
 <p class="intro">Kedy ti končí platnosť pasu alebo STK? Ulož si dátumy do kalendára a podľa farieb hneď uvidíš, čo treba vybaviť ako prvé. K termínu môžeš pridať fotku aj poznámku.</p>
 <div class="actions"><a class="download" aria-label="Stiahnuť APK RM Strážca termínov" href="https://github.com/robusssss/robusssss.github.io/releases/download/strazca-v1.0.6/strazca.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK</a>
-<a class="guide" href="#navod">Ako nainštalovať <svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+</div>
 <div class="meta">Android 8.0+<i></i>Verzia 1.0.6<i></i>5,84 MB<span id="scount"></span></div>
+<a class="pdfOther pdfGitHub" href="https://github.com/robusssss/robusssss.github.io/releases/tag/strazca-v1.0.6">Vydanie na GitHube · APK na stiahnutie ↗</a>
 <p class="sNote">Pripomienky fungujú offline aj po zatvorení aplikácie. V Nastaveniach zapni upozornenia a vyskúšaj ich tlačidlom <strong>Otestovať o 30 sekúnd</strong>.</p></div>
 <div class="receipts" role="group" aria-label="Ukážky aplikácie RM Strážca termínov">
 <button aria-label="Zväčšiť prehľad termínov"><img src="strazca-prehlad.webp" width="585" height="1266" alt="Prehľad termínov podľa naliehavosti">Prehľad termínov</button>
@@ -132,8 +135,9 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <h2>RM Media <span>Studio</span></h2>
 <p class="intro"><strong>Portable verzia bez inštalácie.</strong> Premeň video na GIF, ulož si zvuk z videa ako MP3 alebo zmeň formát fotografie. Súbory zostanú v počítači. Konverzia funguje aj bez internetu.</p>
 <div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/media-v1.0/RMMediaStudio-win-x64.zip"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť pre Windows</a>
-<a class="guide" href="#windows-help">Ako spustiť ↓</a></div>
+</div>
 <div class="meta">Windows 10/11 x64<i></i>Verzia 1.0<i></i>ZIP · 72,77 MB<span id="mcount"></span></div>
+<a class="pdfOther pdfGitHub" href="https://github.com/robusssss/robusssss.github.io/releases/tag/media-v1.0">Vydanie na GitHube · ZIP na stiahnutie ↗</a>
 <a class="msSource" href="https://github.com/robusssss/robusssss.github.io/releases/download/media-v1.0/FFmpeg-sources.zip">Zdrojové súbory a licencie FFmpegu ↓</a>
 </div>
 <div class="msPreview">
@@ -156,8 +160,9 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <h2>RM PDF <span>Studio</span></h2>
 <p class="intro">Spoj PDF a obrázky do jedného dokumentu, otoč strany alebo zmeň ich poradie. Pridaj vodoznak, ulož vybrané strany alebo ich rovno vytlač. <strong>Všetko funguje offline bez inštalácie.</strong></p>
 <div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/pdfstudio-v1.0.1/RMPDFStudio-1.0.1-Windows-x64.zip"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť pre Windows</a>
-<a class="guide" href="#pdf-help">Ako spustiť ↓</a></div>
+</div>
 <div class="meta">Windows 10/11 x64<i></i>Verzia 1.0.1<i></i>ZIP · 52,06 MB<span id="pdfcount"></span></div>
+<a class="pdfOther pdfGitHub" href="https://github.com/robusssss/robusssss.github.io/releases/tag/pdfstudio-v1.0.1">Vydanie na GitHube · ZIP na stiahnutie ↗</a>
 </div>
 <button class="pdfPreview" aria-label="Zväčšiť náhľad RM PDF Studio"><img loading="lazy" src="pdf-preview.png" width="1100" height="760" alt="RM PDF Studio s ukážkovým dokumentom a nástrojmi na úpravu strán"></button>
 </section>
@@ -165,7 +170,7 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <div><div class="app"><img src="pdf-android-icon.png" alt=""><div>Pre Android<i></i><span>Zadarmo</span></div></div>
 <h2>RM PDF <span>Studio</span></h2>
 <p class="intro">Skenuj dokumenty fotoaparátom, prevádzaj fotografie do PDF, spájaj a upravuj strany, rozpoznávaj text a tlač dokumenty priamo z mobilu. <strong>Spracovanie dokumentov v zariadení bez registrácie a reklám.</strong></p>
-<div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/pdfstudio-android-v1.0.0/RM-PDF-Studio-1.0.0.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK pre Android</a><a class="guide" href="#pdf-android-help">Ako nainštalovať ↓</a></div>
+<div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/pdfstudio-android-v1.0.0/RM-PDF-Studio-1.0.0.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK pre Android</a></div>
 <div class="meta">Android 7.0+<i></i>Verzia 1.0.0<i></i>APK · 50,91 MB<span id="pdfandroidcount"></span></div>
 <a class="pdfOther pdfGitHub" href="https://github.com/robusssss/robusssss.github.io/releases/tag/pdfstudio-android-v1.0.0">Vydanie na GitHube · APK na stiahnutie ↗</a>
 </div>
@@ -175,12 +180,7 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <button class="pdfAndroidShot" type="button" aria-label="Zväčšiť náhľad – Všetky nástroje"><img loading="lazy" src="pdf-android-tools.webp" alt="Všetky nástroje – RM PDF Studio pre Android"><span>Všetky nástroje</span></button>
 </div>
 </section>
-<section class="help" id="navod"><div><h2>Inštalácia a pomoc</h2><div class="links"><a href="https://github.com/robusssss/kurier/releases/tag/latest">Kuriér Denník na GitHube ↗</a><a href="https://github.com/robusssss/moje-blocky/releases/latest">Moje bločky na GitHube ↗</a><a href="https://github.com/robusssss/robusssss.github.io/releases/tag/strazca-v1.0.6">Strážca termínov na GitHube ↗</a></div></div>
-<div><details id="pdf-android-help"><summary>Ako nainštalujem RM PDF Studio v Androide?</summary><p>Stiahni APK do mobilu. Otvor ho a podľa pokynov Androidu povoľ inštaláciu z aplikácie, cez ktorú si súbor otvoril. Po inštalácii môžeš toto povolenie vypnúť. Ak máš testovaciu verziu s iným podpisom, najprv si zálohuj údaje a odinštaluj ju.</p></details><details id="pdf-help"><summary>Ako spustím RM PDF Studio vo Windows?</summary><p>Klikni pravým tlačidlom na stiahnutý ZIP a vyber <strong>Extrahovať všetko</strong>. V rozbalenom priečinku spusti <strong>RMPDFStudio.exe</strong>. Priečinky <strong>app</strong> a <strong>runtime</strong> nechaj vedľa neho. Java je súčasťou balíka. Program nemá digitálny podpis.</p></details><details open id="windows-help"><summary>Ako spustím RM Media Studio vo Windows?</summary><p>Klikni na <strong>Stiahnuť pre Windows</strong>. Pravým tlačidlom klikni na ZIP, vyber <strong>Extrahovať všetko</strong> a otvor <strong>RMMediaStudio.exe</strong>. FFmpeg aj .NET sú súčasťou balíka. Aplikácia nemá digitálny podpis.</p></details><details open><summary>Ako nainštalujem aplikáciu?</summary><ol><li>Na telefóne s Androidom ťukni na <strong>Stiahnuť APK</strong>. Z GitHubu sa podľa výberu stiahne <strong>kurier.apk</strong>, <strong>moje-blocky.apk</strong> alebo <strong>strazca.apk</strong>.</li><li>Otvor ho v priečinku Stiahnuté. Ak Android vyžiada povolenie na inštaláciu, udeľ ho iba aplikácii, cez ktorú súbor otváraš, a iba ak zdroju dôveruješ.</li><li>Potvrď inštaláciu. Potom môžeš povolenie opäť vypnúť.</li></ol></details>
-<details><summary>Prečo prehliadač upozorňuje na možný škodlivý súbor?</summary><p>Inštalačný súbor APK pochádza z GitHubu mimo Obchodu Play. Upozornenie sa môže zobraziť aj pri podpísanom súbore. Over si zdroj a názov súboru. Ak máš pochybnosti, inštaláciu zruš.</p></details>
-<details><summary>Ako zapnem pripomienky v Strážcovi?</summary><p>Po inštalácii alebo aktualizácii otvor aplikáciu. V časti <strong>Nastavenia → Inteligentné upozornenia</strong> zapni upozornenia a povoľ ich aj v Androide. Ak vidíš možnosť povoliť presné budíky a pripomienky, zapni ju pre presnejšie doručenie. Pri termíne vyber dni aj čas pripomienky.</p><p>Po reštarte sa pripomienky obnovia po odomknutí telefónu. Ak aplikáciu v nastaveniach Androidu vynútene zastavíš, znova ju otvor. Zvuk a vibrácie závisia aj od nastavení telefónu.</p></details>
-<details><summary>Ako získam aktualizácie?</summary><p>Pri aplikácii RM Strážca termínov si novú verziu stiahni z tejto stránky a otvor APK bez odinštalovania pôvodnej podpísanej verzie. Pri ostatných aplikáciách pre Android s internetovým pripojením aplikácia pri zapnutej kontrole aktualizácií vyhľadá novú verziu na GitHube. Ak je dostupná, ponúkne ti stiahnutie. Inštaláciu potvrdíš v Androide.</p></details>
-<details><summary>Kde sú uložené moje údaje?</summary><p>Záznamy aj fotografie bločkov sa ukladajú v telefóne. V aplikácii Moje bločky si môžeš vytvoriť lokálnu zálohu vo formáte ZIP. Odinštalovaním môžeš o uložené údaje prísť.</p></details></div></section></main>
+</main>
 <footer class="wrap" id="podmienky">
 <div><strong>© 2026 RM Apps · Všetky práva vyhradené</strong> · <a href="/admin/">Štatistiky</a>
 <p style="margin-top:8px">Všetky aplikácie publikované pod značkou RM Apps sú určené na bezplatné používanie. Ich predaj, platená distribúcia a ďalšie komerčné šírenie bez predchádzajúceho písomného súhlasu držiteľa práv sú zakázané, pokiaľ zákon neustanovuje inak. Tieto podmienky sa nevzťahujú na FFmpeg ani iné súčasti tretích strán, ktoré majú vlastné licencie.</p></div>
@@ -189,13 +189,10 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <script>
 const el=id=>document.getElementById(id),phones=[...document.querySelectorAll('.phone')],zoom=el('zoom');let selected=0;
 document.querySelectorAll('.msNav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.msNav button').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));el('msTitle').textContent=b.dataset.t;el('msFormats').textContent=b.dataset.f.split(' ').join('　')});
-document.querySelector('.guide[href="#windows-help"]').onclick=()=>el('windows-help').open=true;
-document.querySelector('.guide[href="#pdf-help"]').onclick=()=>el('pdf-help').open=true;
 fetch('https://api.github.com/repos/robusssss/robusssss.github.io/releases/tags/pdfstudio-v1.0.1').then(r=>r.json()).then(r=>{
  const zip=r.assets?.find(a=>a.name==='RMPDFStudio-1.0.1-Windows-x64.zip');
  if(zip)el('pdfcount').textContent='  · Stiahnutia tejto verzie: '+zip.download_count;
 }).catch(()=>{});
-document.querySelector('.guide[href="#pdf-android-help"]').onclick=()=>el('pdf-android-help').open=true;
 fetch('https://api.github.com/repos/robusssss/robusssss.github.io/releases/tags/pdfstudio-android-v1.0.0').then(r=>r.json()).then(r=>{
  const apk=r.assets?.find(a=>a.name==='RM-PDF-Studio-1.0.0.apk');
  if(apk)el('pdfandroidcount').textContent='  · Stiahnutia tejto verzie: '+apk.download_count;
