@@ -170,9 +170,9 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <div><div class="app"><img src="pdf-android-icon.png" alt=""><div>Pre Android<i></i><span>Zadarmo</span></div></div>
 <h2>RM PDF <span>Studio</span></h2>
 <p class="intro">Skenuj dokumenty fotoaparátom, prevádzaj fotografie do PDF, spájaj a upravuj strany, rozpoznávaj text a tlač dokumenty priamo z mobilu. <strong>Spracovanie dokumentov v zariadení bez registrácie a reklám.</strong></p>
-<div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/pdfstudio-android-v1.0.0/RM-PDF-Studio-1.0.0.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK pre Android</a></div>
-<div class="meta">Android 7.0+<i></i>Verzia 1.0.0<i></i>APK · 50,91 MB<span id="pdfandroidcount"></span></div>
-<a class="pdfOther pdfGitHub" href="https://github.com/robusssss/robusssss.github.io/releases/tag/pdfstudio-android-v1.0.0">Vydanie na GitHube · APK na stiahnutie ↗</a>
+<div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/pdfstudio-android-v1.0.1/RM-PDF-Studio-1.0.1.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK pre Android</a></div>
+<div class="meta">Android 7.0+<i></i><span id="pdfandroidversion">Verzia 1.0.1</span><i></i><span id="pdfandroidsize">APK · 50,91 MB</span><span id="pdfandroidcount"></span></div>
+<a class="pdfOther pdfGitHub" href="https://github.com/robusssss/robusssss.github.io/releases/tag/pdfstudio-android-v1.0.1">Vydanie na GitHube · APK na stiahnutie ↗</a>
 </div>
 <div class="pdfAndroidGallery" aria-label="Náhľady RM PDF Studio z AI Studia">
 <button class="pdfAndroidShot" type="button" aria-label="Zväčšiť náhľad – Domovská obrazovka"><img loading="lazy" src="pdf-android-home.webp" alt="Domovská obrazovka – RM PDF Studio pre Android"><span>Domovská obrazovka</span></button>
@@ -193,9 +193,24 @@ fetch('https://api.github.com/repos/robusssss/robusssss.github.io/releases/tags/
  const zip=r.assets?.find(a=>a.name==='RMPDFStudio-1.0.1-Windows-x64.zip');
  if(zip)el('pdfcount').textContent='  · Stiahnutia tejto verzie: '+zip.download_count;
 }).catch(()=>{});
-fetch('https://api.github.com/repos/robusssss/robusssss.github.io/releases/tags/pdfstudio-android-v1.0.0').then(r=>r.json()).then(r=>{
- const apk=r.assets?.find(a=>a.name==='RM-PDF-Studio-1.0.0.apk');
- if(apk)el('pdfandroidcount').textContent='  · Stiahnutia tejto verzie: '+apk.download_count;
+fetch('https://api.github.com/repos/robusssss/robusssss.github.io/releases?per_page=100').then(r=>r.json()).then(releases=>{
+ if(!Array.isArray(releases))return;
+ const matching=releases.flatMap(r=>{
+  const version=/^pdfstudio-android-v(\d+\.\d+\.\d+)$/.exec(r.tag_name)?.[1];
+  if(!version||r.draft||r.prerelease)return [];
+  const apk=r.assets?.find(a=>a.name==='RM-PDF-Studio-'+version+'.apk'&&a.state==='uploaded'&&a.size>0);
+  return apk?[{r,version,apk}]:[];
+ });
+ const compareVersions=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]};
+ matching.sort((a,b)=>compareVersions(b.version,a.version));
+ const latest=matching[0];if(!latest||compareVersions(latest.version,'1.0.1')<0)return;
+ const {r,version,apk}=latest, base='https://github.com/robusssss/robusssss.github.io/releases';
+ const tag='pdfstudio-android-v'+version;
+ document.querySelector('#pdf-android .download').href=base+'/download/'+tag+'/'+apk.name;
+ document.querySelector('#pdf-android .pdfGitHub').href=base+'/tag/'+tag;
+ el('pdfandroidversion').textContent='Verzia '+version;
+ el('pdfandroidsize').textContent='APK · '+(apk.size/1048576).toFixed(2).replace('.',',')+' MB';
+ el('pdfandroidcount').textContent='  · Stiahnutia tejto verzie: '+apk.download_count;
 }).catch(()=>{});
 function show(i){selected=(i+3)%3;phones.forEach((p,j)=>{p.className='phone '+['center','right','left'][(j-selected+3)%3];document.querySelectorAll('.dots i')[j].classList.toggle('active',selected===j)});el('caption').textContent=phones[selected].firstChild.alt}
 phones.forEach((p,i)=>p.onclick=()=>{if(i!==selected)return show(i);zoom.querySelector('img').alt=p.firstChild.alt;zoom.querySelector('img').src=p.firstChild.src;zoom.showModal()});
