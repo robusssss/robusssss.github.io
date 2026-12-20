@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T09:42:28.943Z",
+  "updatedAt": "2026-12-20T15:48:13.161Z",
   "site": [
     {
       "tag_name": "strazca-v1.0.7",
@@ -37,7 +37,7 @@
       "assets": [
         {
           "name": "RM-Kupony-1.1.0.apk",
-          "download_count": 7,
+          "download_count": 8,
           "size": 16259365,
           "state": "uploaded"
         }
