@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="sk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RM Apps • Kuriér Denník, Moje bločky, Strážca termínov, Media Studio a PDF Studio</title>
+<title>RM Apps • Kuriér Denník, Moje bločky, Strážca termínov, Media Studio a PDF Studio a Objavuj</title>
 <meta property="og:title" content="RM Apps">
 <meta property="og:site_name" content="RM Apps">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robusssss.github.io/">
 <meta property="og:description" content="Bezplatné aplikácie pre Android a Windows.">
-<meta name="description" content="Skenuj, upravuj a tlač PDF v RM PDF Studio pre Android a Windows. Sleduj platnosť dokladov v RM Strážcovi termínov. Premeň video, zvuk a obrázky v RM Media Studio pre Windows. Sleduj zárobky a tankovanie v Kuriér Denníku alebo skenuj nákupy a porovnávaj ceny v aplikácii Moje bločky.">
+<meta name="description" content="Skenuj, upravuj a tlač PDF v RM PDF Studio pre Android a Windows. Sleduj platnosť dokladov v RM Strážcovi termínov. Premeň video, zvuk a obrázky v RM Media Studio pre Windows. Sleduj zárobky a tankovanie v Kuriér Denníku alebo skenuj nákupy a porovnávaj ceny v aplikácii Moje bločky. Objavuj pamiatky pomocou Google Lens.">
 <link rel="icon" href="icon.png">
 <style>
 @font-face{font-family:Jakarta;src:url(font.ttf);font-weight:200 800;font-display:swap}
@@ -80,9 +80,15 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 .pdfAndroidGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px;width:100%}.pdfAndroidGallery .pdfAndroidShot{max-width:none;min-width:0;width:100%;padding:0;border:1px solid var(--rule);border-radius:18px;background:var(--tile);overflow:hidden;cursor:zoom-in;display:flex;flex-direction:column;box-shadow:0 12px 40px #0003}.pdfAndroidGallery .pdfAndroidShot img{width:100%;aspect-ratio:0.47;object-fit:contain;height:auto;display:block;background:#0b1221;transition:opacity .2s}.pdfAndroidGallery .pdfAndroidShot:hover img{opacity:.9}.pdfAndroidGallery .pdfAndroidShot span{display:grid;place-items:center;min-height:44px;padding:8px 4px;font-size:12px;font-weight:650;color:var(--fg);text-align:center;line-height:1.3}.pdfGitHub{display:block;width:fit-content;text-decoration:underline;text-underline-offset:3px}@media(max-width:740px){.pdfGitHub{margin-inline:auto}}.pdfAndroidGallery .pdfAndroidShot:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media(min-width:741px){header.wrap nav{gap:clamp(12px,1.8vw,26px);flex-wrap:wrap;justify-content:flex-end}}
 @media(max-width:740px){.pdfAndroidGallery{max-width:480px;gap:8px;margin:auto}.pdfAndroidGallery .pdfAndroidShot{border-radius:12px}.pdfAndroidGallery .pdfAndroidShot span{font-size:11px}}
+
+#objavuj{padding-block:58px;gap:4%;grid-template-columns:46% 50%;border-top:1px solid var(--rule)}
+#objavuj h2{font-size:clamp(46px,6.1vw,80px);letter-spacing:-.06em;line-height:1.13;margin:20px 0}
+#objavuj h2 span{color:var(--green)}.objavujVisual{display:grid;gap:14px;min-width:0;width:100%}.objavujPhoto{margin:0;border:1px solid var(--rule);border-radius:24px;overflow:hidden;position:relative;background:var(--tile);box-shadow:0 12px 40px #0003}.objavujPhoto img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.objavujPhoto figcaption{position:absolute;bottom:0;left:0;right:0;padding:16px 21px;background:linear-gradient(transparent,#07101cdb);color:white;font-size:13px;font-weight:650}.objavujFeatures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.objavujFeatures div{background:var(--tile);border:1px solid var(--rule);border-radius:15px;padding:15px;font-size:14px;font-weight:650;text-align:left}.objavujFeatures span{color:var(--green);font-size:16px;margin-right:8px}.objavujNote{margin-top:13px;color:var(--muted);font-size:13px;max-width:470px}
+@media(min-width:741px){header.wrap nav{gap:clamp(10px,1.4vw,25px);flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:740px){#objavuj{padding-block:36px}.objavujVisual{max-width:450px}.objavujNote{margin-inline:auto}.objavujFeatures div{padding:12px;font-size:13px}}
 </style></head>
 <body><header class="wrap"><a class="logo" href="/"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="14" height="14" rx="4"/><rect x="19" y="1" width="14" height="14" rx="7"/><rect x="1" y="19" width="14" height="14" rx="4"/><rect x="19" y="19" width="14" height="14" rx="4"/></svg>RM Apps</a>
-<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#strazca">Strážca termínov</a><a href="#media-studio"> Media Studio</a><a href="#pdf-studio"> PDF Studio</a><a href="#pdf-android">PDF Studio Android</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
+<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#strazca">Strážca termínov</a><a href="#media-studio"> Media Studio</a><a href="#pdf-studio"> PDF Studio</a><a href="#pdf-android">PDF Studio Android</a><a href="#objavuj">Objavuj</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
 <main class="wrap"><section class="hero" id="kurier">
 <div><div class="app"><img src="icon.png" alt=""><div>Pre Android<i></i><span>Zadarmo</span></div></div>
 <h1>Kuriér <span>Denník</span></h1>
@@ -180,6 +186,19 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <button class="pdfAndroidShot" type="button" aria-label="Zväčšiť náhľad – Všetky nástroje"><img loading="lazy" src="pdf-android-tools.webp" alt="Všetky nástroje – RM PDF Studio pre Android"><span>Všetky nástroje</span></button>
 </div>
 </section>
+
+<section class="hero" id="objavuj">
+<div><div class="app"><img src="objavuj-icon.png" alt=""><div>Android<i></i><span>Zadarmo</span></div></div>
+<h2>Obja<span>vuj</span></h2>
+<p class="intro">Odfotografuj pamiatku, sochu či zaujímavé miesto a vyhľadaj informácie pomocou Google Lens. Objavuj pamiatky podľa polohy, hľadaj na Wikipédii a ukladaj svoje fotografie.</p>
+<div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/objavuj-v1.0.3/Objavuj-1.0.3.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK</a></div>
+<div class="meta">Android 7.0+<i></i><span id="objavujversion">Verzia 1.0.3</span><i></i><span id="objavujsize">APK · 16,68 MB</span><span id="objavujcount"></span></div>
+<a class="pdfOther pdfGitHub" href="https://github.com/robusssss/robusssss.github.io/releases/tag/objavuj-v1.0.3">Vydanie na GitHube · APK na stiahnutie ↗</a>
+<p class="objavujNote">Na rozpoznávanie je potrebný Google Lens alebo kompatibilná aplikácia Google a internet. Výsledok sa otvorí mimo Objavuj. Bez vlastného AI servera a API kľúča.</p>
+</div>
+<div class="objavujVisual"><figure class="objavujPhoto"><img loading="lazy" src="objavuj-hero.jpg" alt="Ilustračný motív objavovania historických pamiatok"><figcaption>Objavuj svet okolo seba</figcaption></figure>
+<div class="objavujFeatures"><div><span>◉</span>Fotoaparát a galéria</div><div><span>⌕</span>Google Lens</div><div><span>◎</span>Pamiatky v okolí</div><div><span>▤</span>História objavov</div></div></div>
+</section>
 </main>
 <footer class="wrap" id="podmienky">
 <div><strong>© 2026 RM Apps · Všetky práva vyhradené</strong> · <a href="/admin/">Štatistiky</a>
@@ -211,6 +230,26 @@ fetch('https://api.github.com/repos/robusssss/robusssss.github.io/releases?per_p
  el('pdfandroidversion').textContent='Verzia '+version;
  el('pdfandroidsize').textContent='APK · '+(apk.size/1048576).toFixed(2).replace('.',',')+' MB';
  el('pdfandroidcount').textContent='  · Stiahnutia tejto verzie: '+apk.download_count;
+}).catch(()=>{});
+
+fetch('https://api.github.com/repos/robusssss/robusssss.github.io/releases?per_page=100').then(r=>r.json()).then(releases=>{
+ if(!Array.isArray(releases))return;
+ const matching=releases.flatMap(r=>{
+  const version=/^objavuj-v(\d+\.\d+\.\d+)$/.exec(r.tag_name)?.[1];
+  if(!version||r.draft||r.prerelease)return [];
+  const apk=r.assets?.find(a=>a.name==='Objavuj-'+version+'.apk'&&a.state==='uploaded'&&a.size>0);
+  return apk?[{r,version,apk}]:[];
+ });
+ const cmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]};
+ matching.sort((a,b)=>cmp(b.version,a.version));
+ const latest=matching[0];if(!latest||cmp(latest.version,'1.0.3')<0)return;
+ const {r,version,apk}=latest,base='https://github.com/robusssss/robusssss.github.io/releases';
+ const tag='objavuj-v'+version;
+ document.querySelector('#objavuj .download').href=base+'/download/'+tag+'/'+apk.name;
+ document.querySelector('#objavuj .pdfGitHub').href=base+'/tag/'+tag;
+ el('objavujversion').textContent='Verzia '+version;
+ el('objavujsize').textContent='APK · '+(apk.size/1048576).toFixed(2).replace('.',',')+' MB';
+ el('objavujcount').textContent=' · Stiahnutia tejto verzie: '+apk.download_count;
 }).catch(()=>{});
 function show(i){selected=(i+3)%3;phones.forEach((p,j)=>{p.className='phone '+['center','right','left'][(j-selected+3)%3];document.querySelectorAll('.dots i')[j].classList.toggle('active',selected===j)});el('caption').textContent=phones[selected].firstChild.alt}
 phones.forEach((p,i)=>p.onclick=()=>{if(i!==selected)return show(i);zoom.querySelector('img').alt=p.firstChild.alt;zoom.querySelector('img').src=p.firstChild.src;zoom.showModal()});
