@@ -1,20 +1,6 @@
 {
-  "updatedAt": "2026-12-20T03:08:59.811Z",
+  "updatedAt": "2026-12-20T09:42:28.943Z",
   "site": [
-    {
-      "tag_name": "pdfstudio-android-v1.0.2",
-      "name": "PDF Studio – Android 1.0.2",
-      "draft": false,
-      "prerelease": false,
-      "assets": [
-        {
-          "name": "RM-PDF-Studio-1.0.2.apk",
-          "download_count": 0,
-          "size": 53377775,
-          "state": "uploaded"
-        }
-      ]
-    },
     {
       "tag_name": "strazca-v1.0.7",
       "name": "Strážca termínov 1.0.7",
@@ -23,8 +9,36 @@
       "assets": [
         {
           "name": "strazca.apk",
-          "download_count": 0,
+          "download_count": 1,
           "size": 5841351,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag_name": "pdfstudio-android-v1.0.2",
+      "name": "PDF Studio – Android 1.0.2",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "RM-PDF-Studio-1.0.2.apk",
+          "download_count": 3,
+          "size": 53377775,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag_name": "kupony-v1.1.0",
+      "name": "Kupóny – RM Apps 1.1.0",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "RM-Kupony-1.1.0.apk",
+          "download_count": 7,
+          "size": 16259365,
           "state": "uploaded"
         }
       ]
