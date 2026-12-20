@@ -130,7 +130,7 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <p class="intro">Kedy ti končí platnosť pasu alebo STK? Ulož si dátumy do kalendára a podľa farieb hneď uvidíš, čo treba vybaviť ako prvé. K termínu môžeš pridať fotku aj poznámku.</p>
 <div class="actions"><a class="download" aria-label="Stiahnuť APK RM Strážca termínov" href="https://github.com/robusssss/robusssss.github.io/releases/download/strazca-v1.0.6/strazca.apk"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť APK</a>
 </div>
-<div class="meta">Android 8.0+<i></i>Verzia 1.0.6<i></i>5,84 MB<span id="scount" title="Posledný overený údaj"> · Stiahnutia tejto verzie: 3</span></div>
+<div class="meta">Android 8.0+<i></i><span id="strazcaversion">Verzia 1.0.6</span><i></i><span id="strazcasize">5,84 MB</span><span id="scount" title="Posledný overený údaj"> · Stiahnutia tejto verzie: 3</span></div>
 <a class="pdfOther pdfGitHub" href="https://github.com/robusssss/robusssss.github.io/releases/tag/strazca-v1.0.6">Vydanie na GitHube · APK na stiahnutie ↗</a>
 <p class="sNote">Pripomienky fungujú offline aj po zatvorení aplikácie. V Nastaveniach zapni upozornenia a vyskúšaj ich tlačidlom <strong>Otestovať o 30 sekúnd</strong>.</p></div>
 <div class="receipts" role="group" aria-label="Ukážky aplikácie RM Strážca termínov">
@@ -323,9 +323,23 @@ releaseStats('blocky','https://api.github.com/repos/robusssss/moje-blocky/releas
  el('bcount').textContent=' · Stiahnutia tejto verzie: '+apk.download_count;
  el('bcount').style.marginLeft='5px';
 }).catch(()=>{el('bver').textContent='Aktuálne vydanie';el('bsize').textContent='GitHub'});
-byTag('strazca-v1.0.6').then(r=>{
- const apk=r.assets?.find(a=>a.name==='strazca.apk'&&a.state==='uploaded');
- if(apk)el('scount').textContent=' · Stiahnutia tejto verzie: '+apk.download_count;
+siteReleases.then(releases=>{
+ if(!Array.isArray(releases))return;
+ const matching=releases.flatMap(r=>{
+  const version=/^strazca-v(\d+\.\d+\.\d+)$/.exec(r.tag_name)?.[1];
+  if(!version||r.draft||r.prerelease)return [];
+  const apk=r.assets?.find(a=>a.name==='strazca.apk'&&a.state==='uploaded'&&a.size>0);
+  return apk?[{version,apk}]:[];
+ });
+ const cmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]};
+ matching.sort((a,b)=>cmp(b.version,a.version));
+ const latest=matching[0];if(!latest||cmp(latest.version,'1.0.6')<0)return;
+ const {version,apk}=latest,base='https://github.com/robusssss/robusssss.github.io/releases',tag='strazca-v'+version;
+ document.querySelector('#strazca .download').href=base+'/download/'+tag+'/'+apk.name;
+ document.querySelector('#strazca .pdfGitHub').href=base+'/tag/'+tag;
+ el('strazcaversion').textContent='Verzia '+version;
+ el('strazcasize').textContent=(apk.size/1048576).toFixed(2).replace('.',',')+' MB';
+ el('scount').textContent=' · Stiahnutia tejto verzie: '+apk.download_count;
 }).catch(()=>{});
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8fe8ff6ca6834dab9ced4acbc126de74"}'></script><!-- End Cloudflare Web Analytics -->
