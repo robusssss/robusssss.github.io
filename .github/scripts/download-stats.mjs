@@ -1,0 +1,27 @@
+const {GH_TOKEN,GITHUB_REPOSITORY}=process.env;
+const api='https://api.github.com/repos/';
+const headers={Accept:'application/vnd.github+json',Authorization:'Bearer '+GH_TOKEN,'X-GitHub-Api-Version':'2022-11-28'};
+async function get(path,options={}){
+ const resp=await fetch(api+path,{...options,headers:{...headers,...options.headers},signal:AbortSignal.timeout(20000)});
+ if(!resp.ok)throw Error(path+' HTTP '+resp.status);
+ return resp.json();
+}
+function trim(r){
+ if(!r||!Array.isArray(r.assets))throw Error('Missing release assets');
+ return {tag_name:r.tag_name,name:r.name,draft:r.draft,prerelease:r.prerelease,assets:r.assets.map(a=>({name:a.name,download_count:a.download_count,size:a.size,state:a.state}))};
+}
+const [releases,kurier,blocky]=await Promise.all([
+ get(GITHUB_REPOSITORY+'/releases?per_page=100'),
+ get('robusssss/kurier/releases/tags/latest'),
+ get('robusssss/moje-blocky/releases/latest')
+]);
+const snapshot={updatedAt:new Date().toISOString(),site:releases.map(trim),kurier:trim(kurier),blocky:trim(blocky)};
+const existing=await get(GITHUB_REPOSITORY+'/contents/download-stats.json?ref=main');
+const old=JSON.parse(Buffer.from(existing.content,'base64').toString('utf8'));
+const fields=['site','kurier','blocky'];
+if(fields.every(k=>JSON.stringify(old[k])===JSON.stringify(snapshot[k]))){console.log('Bez zmien.');process.exit(0);}
+await get(GITHUB_REPOSITORY+'/contents/download-stats.json',{
+ method:'PUT',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({message:'Aktualizovať počty stiahnutí',content:Buffer.from(JSON.stringify(snapshot,null,2)+'\n').toString('base64'),sha:existing.sha,branch:'main'})
+});
+console.log('Počty stiahnutí aktualizované.');

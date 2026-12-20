@@ -1,0 +1,143 @@
+{
+  "updatedAt": "2026-12-20T03:08:59.811Z",
+  "site": [
+    {
+      "tag_name": "pdfstudio-v1.0.1",
+      "name": "RM PDF Studio 1.0.1",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "RMPDFStudio-1.0.1-Windows-x64.zip",
+          "download_count": 3,
+          "size": 54592788,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag_name": "pdfstudio-android-v1.0.1",
+      "name": "RM PDF Studio – Android 1.0.1",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "RM-PDF-Studio-1.0.1.apk",
+          "download_count": 2,
+          "size": 53377779,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag_name": "pdfstudio-android-v1.0.0",
+      "name": "RM PDF Studio – Android 1.0.0",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "RM-PDF-Studio-1.0.0.apk",
+          "download_count": 1,
+          "size": 53377811,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag_name": "objavuj-v1.0.3",
+      "name": "Objavuj – RM Apps 1.0.3",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "Objavuj-1.0.3.apk",
+          "download_count": 1,
+          "size": 17489316,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag_name": "strazca-v1.0.6",
+      "name": "RM Strážca termínov 1.0.6",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "strazca.apk",
+          "download_count": 3,
+          "size": 5841351,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag_name": "strazca-v1.0.4",
+      "name": "RM Strážca termínov 1.0.4",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "strazca.apk",
+          "download_count": 1,
+          "size": 5837199,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag_name": "media-v1.0",
+      "name": "RM Media Studio 1.0 pre Windows x64",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "checksums.txt",
+          "download_count": 1,
+          "size": 177,
+          "state": "uploaded"
+        },
+        {
+          "name": "FFmpeg-sources.zip",
+          "download_count": 5,
+          "size": 36293173,
+          "state": "uploaded"
+        },
+        {
+          "name": "RMMediaStudio-win-x64.zip",
+          "download_count": 4,
+          "size": 72773258,
+          "state": "uploaded"
+        }
+      ]
+    }
+  ],
+  "kurier": {
+    "tag_name": "latest",
+    "name": "Kuriér Denník 1.15",
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "kurier.apk",
+        "download_count": 27,
+        "size": 57029675,
+        "state": "uploaded"
+      }
+    ]
+  },
+  "blocky": {
+    "tag_name": "v1.0",
+    "name": "Moje bločky 1.0",
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "moje-blocky.apk",
+        "download_count": 8,
+        "size": 80508058,
+        "state": "uploaded"
+      }
+    ]
+  }
+}

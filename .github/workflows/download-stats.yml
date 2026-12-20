@@ -1,0 +1,26 @@
+name: Počty stiahnutí RM Apps
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/download-stats.yml'
+      - '.github/scripts/download-stats.mjs'
+permissions:
+  contents: write
+concurrency: rm-download-stats
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Aktualizovať údaje z GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/download-stats.mjs
