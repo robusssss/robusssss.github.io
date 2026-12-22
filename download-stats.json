@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:08:03.362Z",
+  "updatedAt": "2026-12-22T12:00:28.548Z",
   "site": [
     {
       "tag_name": "strazca-v1.0.7",
@@ -9,7 +9,7 @@
       "assets": [
         {
           "name": "strazca.apk",
-          "download_count": 34,
+          "download_count": 36,
           "size": 5841351,
           "state": "uploaded"
         }
@@ -23,7 +23,7 @@
       "assets": [
         {
           "name": "RM-PDF-Studio-1.0.2.apk",
-          "download_count": 32,
+          "download_count": 34,
           "size": 53377775,
           "state": "uploaded"
         }
@@ -37,7 +37,7 @@
       "assets": [
         {
           "name": "RM-Kupony-1.1.0.apk",
-          "download_count": 42,
+          "download_count": 44,
           "size": 16259365,
           "state": "uploaded"
         }
@@ -51,7 +51,7 @@
       "assets": [
         {
           "name": "RMPDFStudio-1.0.1-Windows-x64.zip",
-          "download_count": 37,
+          "download_count": 39,
           "size": 54592788,
           "state": "uploaded"
         }
@@ -93,7 +93,7 @@
       "assets": [
         {
           "name": "Objavuj-1.0.3.apk",
-          "download_count": 34,
+          "download_count": 36,
           "size": 17489316,
           "state": "uploaded"
         }
@@ -141,13 +141,13 @@
         },
         {
           "name": "FFmpeg-sources.zip",
-          "download_count": 39,
+          "download_count": 41,
           "size": 36293173,
           "state": "uploaded"
         },
         {
           "name": "RMMediaStudio-win-x64.zip",
-          "download_count": 37,
+          "download_count": 39,
           "size": 72773258,
           "state": "uploaded"
         }
@@ -156,14 +156,14 @@
   ],
   "kurier": {
     "tag_name": "latest",
-    "name": "Kuriér Denník 1.15",
+    "name": "Kuriér Denník 1.16",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
         "name": "kurier.apk",
-        "download_count": 74,
-        "size": 57029675,
+        "download_count": 4,
+        "size": 57046059,
         "state": "uploaded"
       }
     ]
@@ -176,7 +176,7 @@
     "assets": [
       {
         "name": "moje-blocky.apk",
-        "download_count": 41,
+        "download_count": 43,
         "size": 80508058,
         "state": "uploaded"
       }
