@@ -18,6 +18,16 @@ const [releases,kurier,blocky]=await Promise.all([
 const snapshot={updatedAt:new Date().toISOString(),site:releases.map(trim),kurier:trim(kurier),blocky:trim(blocky)};
 const existing=await get(GITHUB_REPOSITORY+'/contents/download-stats.json?ref=main');
 const old=JSON.parse(Buffer.from(existing.content,'base64').toString('utf8'));
+// Last recorded 1.15 count before replacement (commit 87b883c5).
+const current=kurier.assets.find(a=>a.name==='kurier.apk'&&a.state==='uploaded');
+const previous=old.kurier?.assets?.find(a=>a.name==='kurier.apk'&&a.state==='uploaded');
+if(!current||!previous||!current.id||!Number.isSafeInteger(current.download_count)||!Number.isSafeInteger(previous.download_count))throw Error('Missing Kuriér APK statistics');
+const changed=previous.id ? previous.id!==current.id : previous.size!==current.size||old.kurier.name!==kurier.name;
+snapshot.kurier.previousDownloads=(old.kurier.previousDownloads??74)+(changed?previous.download_count:0);
+const saved=snapshot.kurier.assets.find(a=>a.name==='kurier.apk'&&a.state==='uploaded');
+saved.id=current.id;
+saved.created_at=current.created_at;
+if(!changed)saved.download_count=Math.max(previous.download_count,current.download_count);
 const fields=['site','kurier','blocky'];
 if(fields.every(k=>JSON.stringify(old[k])===JSON.stringify(snapshot[k]))){console.log('Bez zmien.');process.exit(0);}
 await get(GITHUB_REPOSITORY+'/contents/download-stats.json',{
