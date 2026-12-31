@@ -93,7 +93,13 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 #video-downloader h2 span{color:var(--green)}
 #video-downloader .app svg{width:58px;height:58px;padding:12px;background:#55edad;color:#062e24;border-radius:16px}
 #video-downloader small{display:block;color:var(--muted);margin-top:14px}
-.vdArt{width:100%;height:auto;max-width:560px;stroke:none}
+.vdGallery{width:100%;min-width:0;text-align:center}
+.vdGallery .pdfPreview{display:block;border:1px solid var(--rule)}
+.vdGallery [hidden]{display:none}
+.vdChoices{display:flex;justify-content:center;gap:6px;margin-top:16px;flex-wrap:wrap}
+.vdChoices button{font-size:14px;font-weight:650;border:1px solid var(--rule);border-radius:24px;padding:9px 15px}
+.vdChoices button[aria-pressed=true]{color:#04271f;background:#55edad}
+.vdChoices button:hover{border-color:var(--green)}
 header.wrap .logo{white-space:nowrap}
 @media(min-width:741px){header.wrap{height:auto;min-height:86px;padding-block:14px;gap:24px}header.wrap nav{gap:10px 18px}}
 @media(max-width:740px){#video-downloader{padding-block:36px;gap:24px}}
@@ -180,17 +186,11 @@ header.wrap .logo{white-space:nowrap}
 <a class="guide" href="https://github.com/robusssss/robusssss.github.io/releases/tag/video-v1.0">Vydanie na GitHube</a></div>
 <div class="meta">Windows 10/11 x64<i></i>Verzia 1.0<i></i>EXE · 403 MB<span id="vdcount"></span></div>
 <small>Sťahuj len obsah, na ktorý máš oprávnenie.</small></div>
-<svg class="vdArt" aria-hidden="true" viewBox="0 0 540 345">
-<defs><linearGradient id="vdSky" x2="0.85" y2="1"><stop stop-color="#153957"/><stop offset="1" stop-color="#37d8ab"/></linearGradient></defs>
-<rect x="23" y="18" width="490" height="302" rx="24" fill="#101d26" stroke="#516875"/>
-<rect x="41" y="38" width="454" height="219" rx="13" fill="url(#vdSky)"/>
-<circle cx="376" cy="106" r="44" fill="#ffdda1"/>
-<path fill="#185862" d="M41 188 131 93 231 196 321 137 380 175 449 121 495 164V236H41Z"/>
-<path fill="#0b343f" d="M41 161 158 215 214 183 309 214 431 160 495 181V244Q495 257 482 257H54Q41 257 41 244Z"/>
-<circle cx="265" cy="146" r="42" fill="#082332" opacity=".8"/><path fill="#fff" d="M255 126v40l31-20Z"/>
-<path stroke="#49616c" stroke-width="6" d="M55 288H464"/><path stroke="#55edad" stroke-width="6" d="M55 288H305"/><circle fill="#55edad" cx="305" cy="288" r="7"/>
-<circle cx="456" cy="265" r="61" fill="#55edad" stroke="#101d26" stroke-width="8"/><path stroke="#062e24" stroke-width="7" d="M456 235v43m-18-17 18 18 18-18m-43 32h50"/>
-</svg></section>
+<div class="vdGallery">
+<button class="pdfPreview" id="vdMain" aria-label="Zväčšiť hlavné okno"><img loading="lazy" width="1154" height="807" src="rm-video-main.webp" alt="RM Video Downloader – hlavné okno s poľom na odkaz a zoznamom sťahovania"></button>
+<button class="pdfPreview" id="vdFormats" aria-label="Zväčšiť výber formátov" hidden><img loading="lazy" width="1142" height="792" src="rm-video-formats.webp" alt="RM Video Downloader – ponuka formátov videa a zvuku vrátane MP4 a MP3"></button>
+<div class="vdChoices" role="group" aria-label="Ukážky aplikácie"><button aria-controls="vdMain" aria-pressed="true">Hlavné okno</button><button aria-controls="vdFormats" aria-pressed="false">Výber formátov</button></div>
+<small>Kliknutím na snímku ju zväčšíš.</small></div></section>
 <section class="hero" id="pdf-studio">
 <div><div class="app"><img src="pdf-studio.png" alt=""><div>Pre Windows<i></i><span>Zadarmo</span></div></div>
 <h2> PDF <span>Studio</span></h2>
@@ -336,6 +336,11 @@ zoom.onclick=()=>zoom.close();el('next').onclick=()=>show(selected+1);el('prev')
 let x;const g=document.querySelector('.phones');g.ontouchstart=e=>x=e.touches[0].clientX;g.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)show(selected-Math.sign(dx))};
 try{document.documentElement.classList.toggle('light',localStorage.rmTheme==='light')}catch{}
 el('theme').onclick=()=>{let light=document.documentElement.classList.toggle('light');try{localStorage.rmTheme=light?'light':'dark'}catch{}};
+const vdChoices=document.querySelectorAll('.vdChoices button');
+vdChoices.forEach(choice=>choice.onclick=()=>vdChoices.forEach(item=>{
+ item.setAttribute('aria-pressed',String(item===choice));
+ el(item.getAttribute('aria-controls')).hidden=item!==choice;
+}));
 byTag('video-v1.0').then(r=>{
  const file=r.assets?.find(a=>a.name==='RMVideoDownloader.exe'&&a.state==='uploaded');
  if(Number.isInteger(file?.download_count))el('vdcount').textContent=' · Stiahnutia: '+file.download_count.toLocaleString('sk-SK');
