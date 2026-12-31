@@ -88,9 +88,18 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 @media(min-width:741px){header.wrap nav{gap:clamp(10px,1.4vw,25px);flex-wrap:wrap;justify-content:flex-end}}
 @media(max-width:740px){#objavuj{padding-block:36px}.objavujVisual{max-width:450px}.objavujNote{margin-inline:auto}.objavujFeatures div{padding:12px;font-size:13px}}
 #kupony{padding-block:58px;gap:4%;grid-template-columns:46% 50%;border-top:1px solid var(--rule)}#kupony h2{font-size:clamp(46px,6.1vw,80px);letter-spacing:-.06em;line-height:1.13;margin:20px 0}#kupony h2 span{color:var(--green)}.kuponyGallery{grid-template-columns:repeat(2,minmax(0,1fr));max-width:480px;margin-inline:auto}@media(max-width:740px){#kupony{padding-block:36px}}
+#video-downloader{padding-block:58px;gap:4%;grid-template-columns:46% 50%;border-top:1px solid var(--rule)}
+#video-downloader h2{font-size:clamp(39px,4.7vw,65px);letter-spacing:-.055em;line-height:1.09;margin:20px 0}
+#video-downloader h2 span{color:var(--green)}
+#video-downloader .app svg{width:58px;height:58px;padding:12px;background:#55edad;color:#062e24;border-radius:16px}
+#video-downloader small{display:block;color:var(--muted);margin-top:14px}
+.vdArt{width:100%;height:auto;max-width:560px;stroke:none}
+header.wrap .logo{white-space:nowrap}
+@media(min-width:741px){header.wrap{height:auto;min-height:86px;padding-block:14px;gap:24px}header.wrap nav{gap:10px 18px}}
+@media(max-width:740px){#video-downloader{padding-block:36px;gap:24px}}
 </style></head>
 <body><header class="wrap"><a class="logo" href="/"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="14" height="14" rx="4"/><rect x="19" y="1" width="14" height="14" rx="7"/><rect x="1" y="19" width="14" height="14" rx="4"/><rect x="19" y="19" width="14" height="14" rx="4"/></svg>RM Apps</a>
-<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#strazca">Strážca termínov</a><a href="#media-studio"> Media Studio</a><a href="#pdf-studio"> PDF Studio</a><a href="#pdf-android">PDF Studio Android</a><a href="#objavuj">Objavuj</a><a href="#kupony">Kupóny</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
+<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#strazca">Strážca termínov</a><a href="#media-studio"> Media Studio</a><a href="#video-downloader">Video Downloader</a><a href="#pdf-studio"> PDF Studio</a><a href="#pdf-android">PDF Studio Android</a><a href="#objavuj">Objavuj</a><a href="#kupony">Kupóny</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
 <main class="wrap"><section class="hero" id="kurier">
 <div><div class="app"><img src="icon.png" alt=""><div>Pre Android<i></i><span>Zadarmo</span></div></div>
 <h1>Kuriér <span>Denník</span></h1>
@@ -163,6 +172,25 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 <div aria-live="polite">Výstupné formáty<div id="msFormats">MP4　AVI　MKV　MOV　WEBM</div></div>
 </div></div></div>
 <p>Ukážka formátov · Vyber nástroj vľavo</p></div></section>
+<section class="hero" id="video-downloader">
+<div><div class="app"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3M8 21h8"/></svg><div>Pre Windows<i></i><span>Zadarmo</span></div></div>
+<h2>RM Video<br><span>Downloader</span></h2>
+<p class="intro">Vlož odkaz, vyber kvalitu a ulož si video do počítača. Ak ti stačí zvuk, vyber MP3. Aplikáciu spustíš priamo zo súboru EXE bez inštalácie.</p>
+<div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/video-v1.0/RMVideoDownloader.exe"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť EXE</a>
+<a class="guide" href="https://github.com/robusssss/robusssss.github.io/releases/tag/video-v1.0">Vydanie na GitHube</a></div>
+<div class="meta">Windows 10/11 x64<i></i>Verzia 1.0<i></i>EXE · 403 MB<span id="vdcount"></span></div>
+<small>Sťahuj len obsah, na ktorý máš oprávnenie.</small></div>
+<svg class="vdArt" aria-hidden="true" viewBox="0 0 540 345">
+<defs><linearGradient id="vdSky" x2="0.85" y2="1"><stop stop-color="#153957"/><stop offset="1" stop-color="#37d8ab"/></linearGradient></defs>
+<rect x="23" y="18" width="490" height="302" rx="24" fill="#101d26" stroke="#516875"/>
+<rect x="41" y="38" width="454" height="219" rx="13" fill="url(#vdSky)"/>
+<circle cx="376" cy="106" r="44" fill="#ffdda1"/>
+<path fill="#185862" d="M41 188 131 93 231 196 321 137 380 175 449 121 495 164V236H41Z"/>
+<path fill="#0b343f" d="M41 161 158 215 214 183 309 214 431 160 495 181V244Q495 257 482 257H54Q41 257 41 244Z"/>
+<circle cx="265" cy="146" r="42" fill="#082332" opacity=".8"/><path fill="#fff" d="M255 126v40l31-20Z"/>
+<path stroke="#49616c" stroke-width="6" d="M55 288H464"/><path stroke="#55edad" stroke-width="6" d="M55 288H305"/><circle fill="#55edad" cx="305" cy="288" r="7"/>
+<circle cx="456" cy="265" r="61" fill="#55edad" stroke="#101d26" stroke-width="8"/><path stroke="#062e24" stroke-width="7" d="M456 235v43m-18-17 18 18 18-18m-43 32h50"/>
+</svg></section>
 <section class="hero" id="pdf-studio">
 <div><div class="app"><img src="pdf-studio.png" alt=""><div>Pre Windows<i></i><span>Zadarmo</span></div></div>
 <h2> PDF <span>Studio</span></h2>
@@ -308,6 +336,10 @@ zoom.onclick=()=>zoom.close();el('next').onclick=()=>show(selected+1);el('prev')
 let x;const g=document.querySelector('.phones');g.ontouchstart=e=>x=e.touches[0].clientX;g.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)show(selected-Math.sign(dx))};
 try{document.documentElement.classList.toggle('light',localStorage.rmTheme==='light')}catch{}
 el('theme').onclick=()=>{let light=document.documentElement.classList.toggle('light');try{localStorage.rmTheme=light?'light':'dark'}catch{}};
+byTag('video-v1.0').then(r=>{
+ const file=r.assets?.find(a=>a.name==='RMVideoDownloader.exe'&&a.state==='uploaded');
+ if(Number.isInteger(file?.download_count))el('vdcount').textContent=' · Stiahnutia: '+file.download_count.toLocaleString('sk-SK');
+}).catch(()=>{});
 byTag('media-v1.0').then(r=>{
  const media=r.assets?.find(a=>a.name==='RMMediaStudio-win-x64.zip');
  if(media){el('mcount').textContent=' · Stiahnutia tejto verzie: '+media.download_count;el('mcount').style.marginLeft='5px'}
