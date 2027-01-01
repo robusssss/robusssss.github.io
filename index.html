@@ -103,9 +103,17 @@ dialog{background:transparent;border:0;padding:0;max-height:96dvh}dialog::backdr
 header.wrap .logo{white-space:nowrap}
 @media(min-width:741px){header.wrap{height:auto;min-height:86px;padding-block:14px;gap:24px}header.wrap nav{gap:10px 18px}}
 @media(max-width:740px){#video-downloader{padding-block:36px;gap:24px}}
+</style><style>#photo-studio{padding-block:58px;gap:4%;grid-template-columns:46% 50%;border-top:1px solid var(--rule)}
+#photo-studio h2{font-size:clamp(39px,4.7vw,65px);letter-spacing:-.055em;line-height:1.09;margin:20px 0}
+#photo-studio h2 span{color:var(--green)}
+#photo-studio .app svg{width:58px;height:58px;padding:12px;background:#55edad;color:#062e24;border-radius:16px}
+#photo-studio small{display:block;color:var(--muted);margin-top:14px}
+@media(max-width:740px){#photo-studio{padding-block:36px;gap:24px}}
+.photoFrame{aspect-ratio:1266/842;display:grid;place-items:center}
+.photoFrame button:not(#ph-main){width:36%}
 </style></head>
 <body><header class="wrap"><a class="logo" href="/"><svg viewBox="0 0 34 34"><rect x="1" y="1" width="14" height="14" rx="4"/><rect x="19" y="1" width="14" height="14" rx="7"/><rect x="1" y="19" width="14" height="14" rx="4"/><rect x="19" y="19" width="14" height="14" rx="4"/></svg>RM Apps</a>
-<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#strazca">Strážca termínov</a><a href="#media-studio"> Media Studio</a><a href="#video-downloader">Video Downloader</a><a href="#pdf-studio"> PDF Studio</a><a href="#pdf-android">PDF Studio Android</a><a href="#objavuj">Objavuj</a><a href="#kupony">Kupóny</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
+<nav><a href="#kurier">Kuriér Denník</a><a href="#moje-blocky">Moje bločky</a><a href="#strazca">Strážca termínov</a><a href="#media-studio"> Media Studio</a><a href="#video-downloader">Video Downloader</a><a href="#photo-studio">Photo Studio</a><a href="#pdf-studio"> PDF Studio</a><a href="#pdf-android">PDF Studio Android</a><a href="#objavuj">Objavuj</a><a href="#kupony">Kupóny</a><button class="circle" id="theme" aria-label="Prepnúť svetlý a tmavý režim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
 <main class="wrap"><section class="hero" id="kurier">
 <div><div class="app"><img src="icon.png" alt=""><div>Pre Android<i></i><span>Zadarmo</span></div></div>
 <h1>Kuriér <span>Denník</span></h1>
@@ -191,6 +199,17 @@ header.wrap .logo{white-space:nowrap}
 <button class="pdfPreview" id="vdFormats" aria-label="Zväčšiť výber formátov" hidden><img loading="lazy" width="1142" height="792" src="rm-video-formats.webp" alt="RM Video Downloader – ponuka formátov videa a zvuku vrátane MP4 a MP3"></button>
 <div class="vdChoices" role="group" aria-label="Ukážky aplikácie"><button aria-controls="vdMain" aria-pressed="true">Hlavné okno</button><button aria-controls="vdFormats" aria-pressed="false">Výber formátov</button></div>
 <small>Kliknutím na snímku ju zväčšíš.</small></div></section>
+<section class="hero" id="photo-studio">
+<div><div class="app"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg><div>Pre Windows<i></i><span>Zadarmo</span></div></div>
+<h2>RM Photo <span>Studio</span></h2>
+<p class="intro">Prezeraj si fotografie, uprav farby a porovnaj výsledok s originálom. Celú sériu môžeš naraz premenovať alebo previesť do iného formátu. Na fotky pridáš aj vlastný vodoznak.</p>
+<div class="actions"><a class="download" href="https://github.com/robusssss/robusssss.github.io/releases/download/photo-v1.0/RMPhotoStudio.exe"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Stiahnuť EXE</a>
+<a class="guide" href="https://github.com/robusssss/robusssss.github.io/releases/tag/photo-v1.0">Vydanie na GitHube</a></div>
+<div class="meta">Windows 10/11 x64<i></i>Verzia 1.0<i></i>EXE · 9,52 MB<span id="phcount"></span></div>
+<small>Prenosná verzia bez inštalácie. Vyžaduje Microsoft Edge WebView2 Runtime.</small></div>
+<div class="vdGallery"><div class="photoFrame"><button class="pdfPreview" id="ph-main" aria-label="Zväčšiť – Editor" ><img loading="lazy" src="photo-main.webp" width="1266" height="842" alt="Editor s náhľadom horského jazera a úpravami farieb"></button>
+<button class="pdfPreview" id="ph-filters" aria-label="Zväčšiť – Filtre" hidden><img loading="lazy" src="photo-filters.webp" width="318" height="593" alt="Výber filtrov a nastavenie intenzity"></button>
+<button class="pdfPreview" id="ph-watermark" aria-label="Zväčšiť – Vodoznak" hidden><img loading="lazy" src="photo-watermark.webp" width="296" height="574" alt="Nastavenie polohy a priehľadnosti vodoznaku"></button></div><div class="vdChoices" role="group" aria-label="Ukážky RM Photo Studio"><button aria-controls="ph-main" aria-pressed="true">Editor</button><button aria-controls="ph-filters" aria-pressed="false">Filtre</button><button aria-controls="ph-watermark" aria-pressed="false">Vodoznak</button></div><small>Kliknutím na snímku ju zväčšíš.</small></div></section>
 <section class="hero" id="pdf-studio">
 <div><div class="app"><img src="pdf-studio.png" alt=""><div>Pre Windows<i></i><span>Zadarmo</span></div></div>
 <h2> PDF <span>Studio</span></h2>
@@ -336,14 +355,20 @@ zoom.onclick=()=>zoom.close();el('next').onclick=()=>show(selected+1);el('prev')
 let x;const g=document.querySelector('.phones');g.ontouchstart=e=>x=e.touches[0].clientX;g.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50)show(selected-Math.sign(dx))};
 try{document.documentElement.classList.toggle('light',localStorage.rmTheme==='light')}catch{}
 el('theme').onclick=()=>{let light=document.documentElement.classList.toggle('light');try{localStorage.rmTheme=light?'light':'dark'}catch{}};
-const vdChoices=document.querySelectorAll('.vdChoices button');
+document.querySelectorAll('.vdChoices').forEach(group=>{
+const vdChoices=group.querySelectorAll('button');
 vdChoices.forEach(choice=>choice.onclick=()=>vdChoices.forEach(item=>{
  item.setAttribute('aria-pressed',String(item===choice));
  el(item.getAttribute('aria-controls')).hidden=item!==choice;
 }));
+});
 byTag('video-v1.0').then(r=>{
  const file=r.assets?.find(a=>a.name==='RMVideoDownloader.exe'&&a.state==='uploaded');
  if(Number.isInteger(file?.download_count))el('vdcount').textContent=' · Stiahnutia: '+file.download_count.toLocaleString('sk-SK');
+}).catch(()=>{});
+byTag('photo-v1.0').then(r=>{
+ const file=r.assets?.find(a=>a.name==='RMPhotoStudio.exe'&&a.state==='uploaded');
+ if(Number.isInteger(file?.download_count))el('phcount').textContent=' · Stiahnutia: '+file.download_count.toLocaleString('sk-SK');
 }).catch(()=>{});
 byTag('media-v1.0').then(r=>{
  const media=r.assets?.find(a=>a.name==='RMMediaStudio-win-x64.zip');
